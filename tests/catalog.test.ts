@@ -13,6 +13,7 @@ describe("Catalog Registry (src/lib/catalog.ts)", () => {
     expect(faculty).toHaveLength(11);
     expect(faculty[0]?.name).toBe("S. P. Sir");
     expect(faculty[0]?.role).toContain("Director");
+    expect(faculty.every((m) => Boolean(m.image))).toBe(true);
     expect(faculty.map((m) => m.name)).toEqual([
       "S. P. Sir",
       "Arvind Sir",

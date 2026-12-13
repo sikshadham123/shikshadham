@@ -414,8 +414,15 @@ const fiveSteps = [
           {faculty.slice(1, 7).map((member) => (
             <div class="bg-white rounded-2xl border border-[#0B535C]/15 p-4 flex flex-col justify-between shadow-2xs">
               <div>
-                <div class="w-10 h-10 rounded-xl bg-[#FFF9EE] border border-[#FF6B35]/30 text-[#0B535C] font-extrabold text-sm flex items-center justify-center mb-2.5">
-                  {member.initials}
+                <div class="w-14 h-14 rounded-2xl bg-[#FFF9EE] border border-[#FF6B35]/30 p-1 flex items-center justify-center mb-2.5 overflow-hidden">
+                  <img
+                    src={member.image}
+                    alt={`${member.name} — ${member.role}`}
+                    width="48"
+                    height="48"
+                    loading="lazy"
+                    class="w-12 h-12 object-contain"
+                  />
                 </div>
                 <h4 class="font-extrabold text-sm text-[#0B535C]">{member.name}</h4>
                 <p class="text-[11px] font-semibold text-[#7B52B0] mt-0.5">{member.subject.split("(")[0]}</p>

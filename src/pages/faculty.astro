@@ -99,8 +99,15 @@ const team = faculty.slice(1);
             ]}
           >
             <div>
-              <div class="w-16 h-16 mx-auto rounded-2xl bg-[#FFF9EE] border border-[#0B535C]/15 text-[#0B535C] font-extrabold text-xl flex items-center justify-center mb-3">
-                {member.initials}
+              <div class="w-20 h-20 mx-auto rounded-2xl bg-[#FFF9EE] border border-[#0B535C]/15 p-1.5 flex items-center justify-center mb-3 overflow-hidden">
+                <img
+                  src={member.image}
+                  alt={`${member.name} — ${member.role}`}
+                  width="68"
+                  height="68"
+                  loading="lazy"
+                  class="w-17 h-17 object-contain"
+                />
               </div>
               <h3 class="text-lg font-extrabold text-[#0B535C]">{member.name}</h3>
               <p class="text-xs font-bold text-[#FF6B35] mt-1">{member.subject}</p>

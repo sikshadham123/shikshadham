@@ -42,7 +42,7 @@ export interface FacultyMember {
   readonly experience: string;
   readonly accent: "teal" | "tangerine" | "purple" | "yellow";
   readonly quote?: string;
-  readonly image?: string;
+  readonly image: string;
 }
 
 export interface CourseItem {
@@ -130,6 +130,7 @@ const FACULTY: readonly FacultyMember[] = [
     subject: "Biology (Class 9th–12th & NEET / Nursing Foundation)",
     experience: "15 Years Experience",
     accent: "teal",
+    image: "/assets/mentors/arvind-sir.png",
   },
   {
     id: "harimohan-sir",
@@ -139,6 +140,7 @@ const FACULTY: readonly FacultyMember[] = [
     subject: "English Grammar, Literature & Spoken Communication",
     experience: "15 Years Experience",
     accent: "purple",
+    image: "/assets/mentors/harimohan-sir.png",
   },
   {
     id: "brijnandan-sir",
@@ -148,6 +150,7 @@ const FACULTY: readonly FacultyMember[] = [
     subject: "Accountancy (Class 11th–12th & CA Foundation)",
     experience: "13 Years Experience",
     accent: "tangerine",
+    image: "/assets/mentors/brijnandan-sir.png",
   },
   {
     id: "shashank-sir",
@@ -157,6 +160,7 @@ const FACULTY: readonly FacultyMember[] = [
     subject: "Economics & Business Studies",
     experience: "10 Years Experience",
     accent: "yellow",
+    image: "/assets/mentors/shashank-sir.png",
   },
   {
     id: "arjun-sir",
@@ -166,6 +170,7 @@ const FACULTY: readonly FacultyMember[] = [
     subject: "Chemistry (Organic, Inorganic & Physical)",
     experience: "10 Years Experience",
     accent: "tangerine",
+    image: "/assets/mentors/arjun-sir.png",
   },
   {
     id: "rishi-sir",
@@ -175,6 +180,7 @@ const FACULTY: readonly FacultyMember[] = [
     subject: "Physics (Class 9th–12th, NDA & CUET)",
     experience: "7 Years Experience",
     accent: "teal",
+    image: "/assets/mentors/rishi-sir.png",
   },
   {
     id: "anjali-maam",
@@ -184,6 +190,7 @@ const FACULTY: readonly FacultyMember[] = [
     subject: "Playway to Class 5th (All Subjects)",
     experience: "4 Years Experience",
     accent: "purple",
+    image: "/assets/mentors/anjali-maam.png",
   },
   {
     id: "gaurav-sir",
@@ -193,6 +200,7 @@ const FACULTY: readonly FacultyMember[] = [
     subject: "Class 1st to 5th (All Subjects)",
     experience: "3 Years Experience",
     accent: "teal",
+    image: "/assets/mentors/gaurav-sir.png",
   },
   {
     id: "sunil-sir",
@@ -202,6 +210,7 @@ const FACULTY: readonly FacultyMember[] = [
     subject: "Mathematics & Mental Ability (Junior & Middle Wings)",
     experience: "5+ Years Experience",
     accent: "yellow",
+    image: "/assets/mentors/sunil-sir.png",
   },
   {
     id: "samriddhi-maam",
@@ -211,6 +220,7 @@ const FACULTY: readonly FacultyMember[] = [
     subject: "Playway, Nursery, LKG & UKG Foundational Learning",
     experience: "4+ Years Experience",
     accent: "tangerine",
+    image: "/assets/mentors/samriddhi-maam.png",
   },
 ];
 
