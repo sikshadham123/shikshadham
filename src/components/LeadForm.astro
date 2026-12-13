@@ -1,0 +1,219 @@
+---
+import { getLocalityClusters, SITE_INFO } from "@/lib/catalog";
+
+interface Props {
+  heading?: string;
+  subheading?: string;
+  defaultProgram?: string;
+  defaultLocality?: string;
+  formSource?: string;
+}
+
+const {
+  heading = "Book Your 3-Day Free Demo Class",
+  subheading = "Speak directly with S. P. Sir's academic desk or book a verified 1-on-1 home tutor within 24 hours.",
+  defaultProgram = "Class 9th & 10th (Maths & Science)",
+  defaultLocality = "",
+  formSource = "Inline Inquiry Form",
+} = Astro.props;
+
+const localities = getLocalityClusters();
+const uid = Math.random().toString(36).slice(2, 8);
+---
+
+<div class="bg-white rounded-3xl border-2 border-[#0B535C]/15 shadow-xl p-6 sm:p-8 text-[#172B3A]">
+  <span class="inline-block bg-[#FFD13B] text-[#0B535C] text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-2">
+    Instant Callback • Zero Registration Fee
+  </span>
+  <h3 class="text-2xl font-extrabold text-[#0B535C]">{heading}</h3>
+  <p class="text-sm text-[#526370] mt-1 mb-6">{subheading}</p>
+
+  <form class="js-inline-lead-form space-y-4" data-source={formSource} novalidate>
+    <div role="status" aria-live="polite" hidden class="js-form-status rounded-2xl p-4 text-sm"></div>
+
+    <div class="grid sm:grid-cols-2 gap-4">
+      <div>
+        <label for={`student-${uid}`} class="block text-xs font-bold uppercase tracking-wider text-[#0B535C] mb-1.5">
+          Student Name <span aria-hidden="true" class="text-[#FF6B35]">*</span>
+        </label>
+        <input
+          id={`student-${uid}`}
+          name="studentName"
+          type="text"
+          required
+          autocomplete="name"
+          placeholder="Full name of student"
+          class="w-full min-h-[48px] px-4 py-2.5 rounded-xl border border-slate-300 bg-[#FFF9EE]/40"
+        />
+      </div>
+
+      <div>
+        <label for={`parent-${uid}`} class="block text-xs font-bold uppercase tracking-wider text-[#0B535C] mb-1.5">
+          Parent / Guardian Name
+        </label>
+        <input
+          id={`parent-${uid}`}
+          name="parentName"
+          type="text"
+          placeholder="Parent or guardian name"
+          class="w-full min-h-[48px] px-4 py-2.5 rounded-xl border border-slate-300 bg-[#FFF9EE]/40"
+        />
+      </div>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-4">
+      <div>
+        <label for={`phone-${uid}`} class="block text-xs font-bold uppercase tracking-wider text-[#0B535C] mb-1.5">
+          Mobile / WhatsApp Number <span aria-hidden="true" class="text-[#FF6B35]">*</span>
+        </label>
+        <input
+          id={`phone-${uid}`}
+          name="phone"
+          type="tel"
+          required
+          inputmode="numeric"
+          autocomplete="tel"
+          placeholder="10-digit mobile number"
+          class="w-full min-h-[48px] px-4 py-2.5 rounded-xl border border-slate-300 bg-[#FFF9EE]/40"
+        />
+      </div>
+
+      <div>
+        <label for={`class-${uid}`} class="block text-xs font-bold uppercase tracking-wider text-[#0B535C] mb-1.5">
+          Class / Exam Program <span aria-hidden="true" class="text-[#FF6B35]">*</span>
+        </label>
+        <select
+          id={`class-${uid}`}
+          name="studentClass"
+          required
+          class="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border border-slate-300 bg-[#FFF9EE]/40"
+        >
+          {[
+            "Class 9th & 10th (Maths & Science)",
+            "Playway / Nursery–UKG (₹1000/mo)",
+            "Junior Wings 1st–5th (₹1000/mo)",
+            "Class 6th–8th All Subjects (₹1000/mo)",
+            "Class 11th & 12th Science (PCM/PCB)",
+            "Class 11th & 12th Commerce",
+            "CUET / NDA / B.Sc. Nursing / CA",
+            "Navodaya / CHS / Sainik / NTSE",
+            "Spoken English Mastery (₹5,999)",
+            "1-on-1 Home Tuition (Gorakhpur)",
+          ].map((option) => (
+            <option value={option} selected={option === defaultProgram}>{option}</option>
+          ))}
+        </select>
+      </div>
+    </div>
+
+    <div>
+      <label for={`area-${uid}`} class="block text-xs font-bold uppercase tracking-wider text-[#0B535C] mb-1.5">
+        Gorakhpur Area / Locality
+      </label>
+      <input
+        id={`area-${uid}`}
+        name="locality"
+        type="text"
+        value={defaultLocality}
+        list={`areas-${uid}`}
+        placeholder="e.g. Bichhiya, Mohaddipur, Basharatpur, Golghar, Taramandal"
+        class="w-full min-h-[48px] px-4 py-2.5 rounded-xl border border-slate-300 bg-[#FFF9EE]/40"
+      />
+      <datalist id={`areas-${uid}`}>
+        <option value="Bichhiya Coaching Campus (PAC Camp)" />
+        {localities.flatMap((c) => c.neighborhoods).map((area) => (
+          <option value={`${area}, Gorakhpur`} />
+        ))}
+      </datalist>
+    </div>
+
+    <div>
+      <label for={`msg-${uid}`} class="block text-xs font-bold uppercase tracking-wider text-[#0B535C] mb-1.5">
+        Subjects / Notes (Optional)
+      </label>
+      <textarea
+        id={`msg-${uid}`}
+        name="message"
+        rows="2"
+        placeholder="Board (CBSE/ICSE/UP), preferred timing or questions..."
+        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-[#FFF9EE]/40"
+      ></textarea>
+    </div>
+
+    <button
+      type="submit"
+      class="btn-pill w-full bg-[#FF6B35] hover:bg-[#E5531E] text-white text-sm shadow-lg shadow-[#FF6B35]/20 cursor-pointer"
+    >
+      Reserve Free 3-Day Demo →
+    </button>
+
+    <p class="text-[11px] text-center text-[#526370]">
+      Rated <strong>{SITE_INFO.ratingValue}/5</strong> ({SITE_INFO.ratingCount}+ Google Reviews) • Direct Help: <a href={`tel:${SITE_INFO.primaryPhone}`} class="font-bold text-[#0B535C] underline">{SITE_INFO.primaryPhone}</a>
+    </p>
+  </form>
+</div>
+
+<script>
+  import { submitLead } from "@/lib/leads";
+
+  document.querySelectorAll<HTMLFormElement>(".js-inline-lead-form").forEach((form) => {
+    if (form.dataset.bound === "true") return;
+    form.dataset.bound = "true";
+
+    const statusBox = form.querySelector<HTMLElement>(".js-form-status");
+    const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!statusBox) return;
+
+      const data = new FormData(form);
+      const studentName = String(data.get("studentName") || "");
+      const parentName = String(data.get("parentName") || "");
+      const phone = String(data.get("phone") || "");
+      const studentClass = String(data.get("studentClass") || "");
+      const locality = String(data.get("locality") || "");
+      const message = String(data.get("message") || "");
+      const formSource = form.dataset.source || "Inline Inquiry Form";
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Submitting inquiry...";
+      }
+
+      const result = await submitLead({
+        studentName,
+        parentName,
+        phone,
+        studentClass,
+        locality,
+        message,
+        formSource,
+      });
+
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Reserve Free 3-Day Demo →";
+      }
+
+      statusBox.removeAttribute("hidden");
+      if (!result.ok) {
+        statusBox.className = "js-form-status rounded-2xl p-4 text-sm bg-red-50 border border-red-200 text-red-800";
+        statusBox.textContent = result.error;
+        const firstInvalid = form.querySelector<HTMLElement>("input:invalid");
+        firstInvalid?.focus();
+        return;
+      }
+
+      statusBox.className = "js-form-status rounded-2xl p-4 text-sm bg-[#E8F4F5] border border-[#0B535C]/25 text-[#0B535C]";
+      statusBox.innerHTML = `
+        <p class="font-bold">Thank you, ${studentName}! Your inquiry is confirmed.</p>
+        <p class="text-xs mt-1">Our mentor desk will call <strong>${result.normalizedPhone}</strong> soon.</p>
+        <a href="${result.whatsappUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 mt-2.5 bg-[#0B535C] text-white text-xs font-bold px-3.5 py-2 rounded-full">
+          Send Details on WhatsApp →
+        </a>
+      `;
+      form.reset();
+    });
+  });
+</script>

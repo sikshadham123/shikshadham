@@ -1,0 +1,112 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import LeadForm from "@/components/LeadForm.astro";
+import { SITE_INFO } from "@/lib/catalog";
+
+const rewards = [
+  {
+    badge: "Incentive 1",
+    title: "50% Monthly Fee Waiver",
+    desc: "Students who earn 3 consecutive Top-Performer Certificates in our 100-mark monthly test series receive a 50% fee waiver on that month's tuition fee.",
+    tone: "border-[#FF6B35]/40 bg-[#FFF1EB]/70",
+  },
+  {
+    badge: "Incentive 2",
+    title: "100% Attendance Honour Award",
+    desc: "Students maintaining 100% classroom regularity and discipline are felicitated with trophies & certificates by special guests at our Prize Distribution Function.",
+    tone: "border-[#0B535C]/35 bg-[#E8F4F5]/70",
+  },
+  {
+    badge: "Incentive 3",
+    title: "50% Admission Referral Reward",
+    desc: "Parents or students who refer 3 or more verified admissions in a calendar month receive a 50% fee refund reward.",
+    tone: "border-[#7B52B0]/35 bg-[#F3EEF9]/70",
+  },
+];
+---
+
+<BaseLayout
+  seo={{
+    path: "/scholarship-test/",
+    title: "Pratibha Khoj & Scholarship Test 2026-27 (Up to 50% Fee Waiver) | Shiksha Dham",
+    description:
+      "Register for Shiksha Dham Gorakhpur's Pratibha Khoj & 100-Marks Monthly Scholarship Test System (2 Weekly Tests + 1 Monthly Test). Earn up to 50% tuition waiver, medals & certificates.",
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Scholarship Test", path: "/scholarship-test/" },
+    ],
+  }}
+>
+  <section class="hero-wave-bg py-14 sm:py-18 border-b border-[#0B535C]/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="inline-block bg-[#FFD13B] text-[#0B535C] text-xs font-extrabold uppercase tracking-wider px-4 py-1.5 rounded-full">
+        Purvanchal Pratibha Khoj & Monthly Merit Matrix
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-extrabold text-[#0B535C] mt-4">
+        Win Up to <span class="text-[#FF6B35]">50% Fee Waiver</span> & Merit Awards
+      </h1>
+      <p class="text-sm sm:text-base text-[#526370] max-w-2xl mx-auto mt-3">
+        Every month at Shiksha Dham Gorakhpur runs on a structured 100-mark assessment matrix designed to reward consistency, attendance, and board readiness.
+      </p>
+      <div class="mt-6 flex justify-center gap-3 flex-wrap">
+        <a href="#register-scholarship" class="btn-pill bg-[#FF6B35] text-white text-sm">
+          Apply for Scholarship Test →
+        </a>
+        <a href="/fees/" class="btn-pill bg-[#0B535C] text-white text-sm">
+          Calculate Fee After Waiver
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 100 Marks Formula -->
+  <section class="py-16 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl bg-[#0B535C] text-white p-8 sm:p-10 shadow-xl mb-12">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-center mb-8">
+          How the 100-Marks Evaluation Works Every Month
+        </h2>
+        <div class="grid md:grid-cols-3 gap-6 text-center">
+          <div class="rounded-2xl bg-white/10 border border-white/15 p-6">
+            <p class="text-xs font-bold uppercase text-[#FFD13B]">Week 1</p>
+            <p class="text-2xl font-extrabold mt-1">Weekly Test 1</p>
+            <p class="text-4xl font-extrabold text-[#FF6B35] mt-2">30 Marks</p>
+          </div>
+          <div class="rounded-2xl bg-white/10 border border-white/15 p-6">
+            <p class="text-xs font-bold uppercase text-[#FFD13B]">Week 2–3</p>
+            <p class="text-2xl font-extrabold mt-1">Weekly Test 2</p>
+            <p class="text-4xl font-extrabold text-[#FF6B35] mt-2">30 Marks</p>
+          </div>
+          <div class="rounded-2xl bg-white/10 border border-white/15 p-6">
+            <p class="text-xs font-bold uppercase text-[#FFD13B]">Month End</p>
+            <p class="text-2xl font-extrabold mt-1">Monthly Test</p>
+            <p class="text-4xl font-extrabold text-[#FFD13B] mt-2">40 Marks</p>
+          </div>
+        </div>
+        <p class="text-center text-xs sm:text-sm text-[#FFD13B] font-bold mt-6">
+          📢 From September onward, Class 10th & 12th tests switch 100% to full Board Exam Pattern!
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        {rewards.map((item) => (
+          <article class:list={["rounded-3xl border-2 p-6 shadow-xs", item.tone]}>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-[#0B535C]">{item.badge}</span>
+            <h3 class="text-xl font-extrabold text-[#0B535C] mt-2">{item.title}</h3>
+            <p class="text-sm text-[#526370] mt-2 leading-relaxed">{item.desc}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="register-scholarship" class="py-16 bg-[#FFF9EE] border-t border-[#0B535C]/10">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <LeadForm
+        heading="Register for Scholarship / Pratibha Khoj Assessment"
+        subheading={`Submit student details or call ${SITE_INFO.primaryPhone} to reserve your test slot at PAC Camp, Bichhiya.`}
+        formSource="Scholarship Test Registration Page"
+      />
+    </div>
+  </section>
+</BaseLayout>

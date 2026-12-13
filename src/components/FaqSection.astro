@@ -1,0 +1,47 @@
+---
+import type { FaqEntry } from "@/lib/seo";
+
+interface Props {
+  eyebrow?: string;
+  heading?: string;
+  faqs: readonly FaqEntry[];
+}
+
+const {
+  eyebrow = "Frequently Asked Questions",
+  heading = "Questions Parents & Students Ask Most",
+  faqs,
+} = Astro.props;
+---
+
+<section class="py-16 sm:py-20 bg-[#FFF9EE]">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-10">
+      <span class="inline-block bg-[#FFD13B] text-[#0B535C] text-xs font-extrabold uppercase tracking-wider px-4 py-1.5 rounded-full">
+        {eyebrow}
+      </span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-[#0B535C] mt-3">
+        {heading}
+      </h2>
+    </div>
+
+    <div class="space-y-4">
+      {faqs.map((faq, idx) => (
+        <details
+          class="group bg-white rounded-2xl border border-[#0B535C]/15 shadow-xs overflow-hidden"
+          open={idx === 0}
+        >
+          <summary class="flex items-center justify-between gap-4 px-6 py-5 font-bold text-[#0B535C] text-base sm:text-lg cursor-pointer list-none select-none hover:bg-[#FFF9EE]/60 transition">
+            <span>{faq.question}</span>
+            <span class="w-8 h-8 rounded-full bg-[#FFF9EE] border border-[#0B535C]/15 text-[#FF6B35] flex items-center justify-center text-xl font-bold shrink-0 group-open:rotate-45 transition-transform">
+              +
+            </span>
+          </summary>
+          <div class="px-6 pb-5 pt-1 text-sm sm:text-base text-[#526370] leading-relaxed border-t border-slate-100">
+            {faq.answer}
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

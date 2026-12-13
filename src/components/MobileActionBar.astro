@@ -1,0 +1,39 @@
+---
+import { SITE_INFO } from "@/lib/catalog";
+---
+
+<aside
+  aria-label="Quick Contact Actions"
+  class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#0B535C]/15 px-3 py-2 flex items-center gap-2 shadow-[0_-6px_20px_rgba(11,83,92,0.12)]"
+>
+  <a
+    href={`tel:${SITE_INFO.primaryPhone}`}
+    class="flex-1 min-h-[44px] rounded-full bg-[#0B535C] text-white text-xs font-bold flex items-center justify-center gap-1.5 active:scale-95 transition"
+  >
+    <span class="w-6 h-6 rounded-full bg-white p-0.5 flex items-center justify-center shrink-0">
+      <img src="/assets/icons/icon-contact.png" alt="" width="18" height="18" class="w-4.5 h-4.5 object-contain" />
+    </span>
+    <span>Call</span>
+  </a>
+  <a
+    href={`https://wa.me/${SITE_INFO.whatsappNumber}?text=Namaste%20Sir%2C%20I%20want%20details%20about%20Shiksha%20Dham%20Gorakhpur%20demo%20classes.`}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="flex-1 min-h-[44px] rounded-full bg-[#7B52B0] text-white text-xs font-bold flex items-center justify-center gap-1.5 active:scale-95 transition"
+  >
+    <span class="w-6 h-6 rounded-full bg-white p-0.5 flex items-center justify-center shrink-0">
+      <img src="/assets/icons/icon-home-tuition.png" alt="" width="18" height="18" class="w-4.5 h-4.5 object-contain" />
+    </span>
+    <span>WhatsApp</span>
+  </a>
+  <button
+    type="button"
+    data-open-demo-modal
+    class="flex-1 min-h-[44px] rounded-full bg-[#FF6B35] text-white text-xs font-bold flex items-center justify-center gap-1.5 active:scale-95 transition cursor-pointer"
+  >
+    <span class="w-6 h-6 rounded-full bg-white p-0.5 flex items-center justify-center shrink-0">
+      <img src="/assets/icons/icon-rocket.png" alt="" width="18" height="18" class="w-4.5 h-4.5 object-contain" />
+    </span>
+    <span>Free Demo</span>
+  </button>
+</aside>

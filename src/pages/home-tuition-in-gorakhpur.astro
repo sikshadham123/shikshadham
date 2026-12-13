@@ -1,0 +1,185 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import FaqSection from "@/components/FaqSection.astro";
+import LeadForm from "@/components/LeadForm.astro";
+import { getLocalityClusters, SITE_INFO } from "@/lib/catalog";
+
+const localities = getLocalityClusters();
+
+const faqs = [
+  {
+    question: "How does Shiksha Dham arrange a home tutor in Gorakhpur within 24 hours?",
+    answer:
+      "Once you submit your class, board, subjects, and Gorakhpur neighborhood, our academic desk matches a background-verified subject specialist from our 11+ mentor network and active home tutor roster for a trial session within 24 hours.",
+  },
+  {
+    question: "Which classes and subjects are covered under 1-on-1 home tuition?",
+    answer:
+      "We cover Classes 1st to 12th across CBSE, ICSE/ISC, and UP Board — including Mathematics, Physics, Chemistry, Biology, English, Hindi, Social Science, Accountancy, Economics, and Business Studies.",
+  },
+  {
+    question: "Are all areas of Gorakhpur covered for home tuition?",
+    answer:
+      "Yes! We cover Bichhiya, PAC Camp, Mohaddipur, Betiahata, Golghar, Civil Lines, Basharatpur, Rapti Nagar, Asuran, Shahpur, Medical College Road, Gorakhnath, Surajkund, Kunraghat, AIIMS, Nanda Nagar, Taramandal, and Rustampur.",
+  },
+];
+---
+
+<BaseLayout
+  seo={{
+    path: "/home-tuition-in-gorakhpur/",
+    title: "Home Tuition in Gorakhpur (1-on-1 Verified Home Tutors) | Shiksha Dham",
+    description:
+      "Need a verified home tutor in Gorakhpur? Shiksha Dham provides 1-on-1 personalized home tuition for Class 1–12 (CBSE, ICSE, UP Board) across Mohaddipur, Bichhiya, Golghar, Civil Lines, Basharatpur, Rapti Nagar, Taramandal & AIIMS within 24 hours.",
+    includeOrganization: true,
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Home Tuition in Gorakhpur", path: "/home-tuition-in-gorakhpur/" },
+    ],
+    faqs,
+  }}
+>
+  <section class="hero-wave-bg py-14 sm:py-18 border-b border-[#0B535C]/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <span class="inline-block bg-[#FFD13B] text-[#0B535C] text-xs font-extrabold uppercase tracking-wider px-4 py-1.5 rounded-full">
+            24-Hour Verified Tutor Dispatch • All Gorakhpur
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold text-[#0B535C] leading-tight">
+            1-on-1 <span class="text-[#FF6B35]">Home Tuition in Gorakhpur</span> From Verified Mentors
+          </h1>
+          <p class="text-base sm:text-lg text-[#526370] leading-relaxed">
+            Personal attention at your home for Classes 1 to 12 across CBSE, ICSE & UP Board. Every home tutor is vetted by Director S. P. Sir's team for subject depth, discipline, and punctuality.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a href="#book-tutor" class="btn-pill bg-[#FF6B35] hover:bg-[#E5531E] text-white text-sm">
+              Book a Home Tutor Now →
+            </a>
+            <a href={`tel:${SITE_INFO.primaryPhone}`} class="btn-pill bg-[#0B535C] text-white text-sm">
+              Call {SITE_INFO.primaryPhone}
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 grid grid-cols-1 gap-4">
+          <div class="rounded-2xl bg-white border-2 border-[#0B535C]/25 p-5 shadow-xs">
+            <h2 class="font-extrabold text-[#0B535C]">1. Background & Subject Verified</h2>
+            <p class="text-xs text-[#526370] mt-1">Every tutor passes subject screening before meeting your family.</p>
+          </div>
+          <div class="rounded-2xl bg-white border-2 border-[#FF6B35]/35 p-5 shadow-xs">
+            <h2 class="font-extrabold text-[#0B535C]">2. All Subjects & Boards (1st–12th)</h2>
+            <p class="text-xs text-[#526370] mt-1">Maths, Science, Physics, Chemistry, Biology, Accounts, Economics, English & SST.</p>
+          </div>
+          <div class="rounded-2xl bg-white border-2 border-[#7B52B0]/30 p-5 shadow-xs">
+            <h2 class="font-extrabold text-[#0B535C]">3. Free Trial Session First</h2>
+            <p class="text-xs text-[#526370] mt-1">Evaluate the teaching match at home before confirming monthly tuition.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Locality Finder -->
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="inline-block bg-[#E8F4F5] text-[#0B535C] text-xs font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full">
+            Find Your Locality
+          </span>
+          <h2 class="text-3xl font-extrabold text-[#0B535C] mt-3">
+            Search Your Gorakhpur Colony or Area
+          </h2>
+        </div>
+
+        <search class="w-full md:w-96">
+          <label for="localitySearchInput" class="visually-hidden">Search Gorakhpur area</label>
+          <input
+            id="localitySearchInput"
+            type="search"
+            placeholder="Type area: Mohaddipur, Rapti Nagar, Golghar..."
+            class="w-full min-h-[48px] px-4 py-2.5 rounded-full border-2 border-[#0B535C]/25 bg-[#FFF9EE]/60 text-sm"
+          />
+        </search>
+      </div>
+
+      <div id="localityGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {localities.map((loc) => (
+          <article
+            data-search-text={`${loc.name} ${loc.zone} ${loc.neighborhoods.join(" ")} ${loc.landmarks.join(" ")}`.toLowerCase()}
+            class="js-locality-card rounded-3xl border-2 border-[#0B535C]/20 p-6 bg-white hover:border-[#FF6B35] hover:shadow-lg transition flex flex-col justify-between"
+          >
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-[#FFF9EE] text-[#0B535C]">
+                {loc.tutorAvailability}
+              </span>
+              <h3 class="text-xl font-extrabold text-[#0B535C] mt-3">
+                <a href={loc.slug} class="hover:text-[#FF6B35]">{loc.name}</a>
+              </h3>
+              <p class="text-sm text-[#526370] mt-2 leading-relaxed">{loc.summary}</p>
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                {loc.neighborhoods.map((area) => (
+                  <span class="text-[11px] px-2.5 py-1 rounded-full bg-slate-100 font-semibold text-[#172B3A]">
+                    {area}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+              <a href={loc.slug} class="text-xs font-extrabold text-[#0B535C] hover:text-[#FF6B35]">
+                Area Details →
+              </a>
+              <button
+                type="button"
+                data-open-demo-modal
+                data-preset-class="1-on-1 Home Tuition (Gorakhpur)"
+                data-preset-locality={loc.name}
+                class="text-xs font-bold px-3.5 py-2 rounded-full bg-[#FF6B35] text-white cursor-pointer"
+              >
+                Book Tutor
+              </button>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p id="localityEmptyMsg" hidden class="text-center text-sm text-[#526370] mt-8 bg-[#FFF9EE] p-6 rounded-2xl border border-[#0B535C]/15">
+        Don't see your exact colony listed? We serve the entire Gorakhpur Municipal area — call <a href={`tel:${SITE_INFO.primaryPhone}`} class="font-bold text-[#FF6B35] underline">{SITE_INFO.primaryPhone}</a> or submit the form below!
+      </p>
+    </div>
+  </section>
+
+  <FaqSection faqs={faqs} />
+
+  <section id="book-tutor" class="py-16 bg-white">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <LeadForm
+        heading="Request a Verified Home Tutor in Gorakhpur"
+        defaultProgram="1-on-1 Home Tuition (Gorakhpur)"
+        formSource="Home Tuition Hub Page"
+      />
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const searchInput = document.getElementById("localitySearchInput") as HTMLInputElement | null;
+  const cards = document.querySelectorAll<HTMLElement>(".js-locality-card");
+  const emptyMsg = document.getElementById("localityEmptyMsg");
+
+  if (searchInput) {
+    searchInput.addEventListener("input", () => {
+      const q = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+      cards.forEach((card) => {
+        const text = card.dataset.searchText || "";
+        const match = !q || text.includes(q);
+        card.hidden = !match;
+        if (match) visibleCount += 1;
+      });
+      if (emptyMsg) {
+        emptyMsg.hidden = visibleCount > 0;
+      }
+    });
+  }
+</script>

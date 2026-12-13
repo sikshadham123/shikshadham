@@ -1,0 +1,36 @@
+---
+import CourseLanding from "@/components/CourseLanding.astro";
+import LocalityLanding from "@/components/LocalityLanding.astro";
+import {
+  getCourses,
+  getLocalityClusters,
+  type CourseItem,
+  type LocalityCluster,
+} from "@/lib/catalog";
+
+export function getStaticPaths() {
+  const coursePaths = getCourses().map((course) => ({
+    params: { slug: course.slug.replace(/^\/|\/$/g, "") },
+    props: { kind: "course" as const, course },
+  }));
+
+  const localityPaths = getLocalityClusters().map((locality) => ({
+    params: { slug: locality.slug.replace(/^\/|\/$/g, "") },
+    props: { kind: "locality" as const, locality },
+  }));
+
+  return [...coursePaths, ...localityPaths];
+}
+
+type Props =
+  | { kind: "course"; course: CourseItem }
+  | { kind: "locality"; locality: LocalityCluster };
+
+const props = Astro.props;
+---
+
+{props.kind === "course" ? (
+  <CourseLanding course={props.course} />
+) : (
+  <LocalityLanding locality={props.locality} />
+)}

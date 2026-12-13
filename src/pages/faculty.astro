@@ -1,0 +1,129 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getFaculty } from "@/lib/catalog";
+
+const faculty = getFaculty();
+const director = faculty[0];
+const team = faculty.slice(1);
+---
+
+<BaseLayout
+  seo={{
+    path: "/faculty/",
+    title: "Top Mentors & 11 Faculty Members | S. P. Sir — Shiksha Dham Gorakhpur",
+    description:
+      "Meet Shiksha Dham Gorakhpur's 11-member faculty team led by Director S. P. Sir (M.Sc. Maths, B.Ed • 13+ yrs) alongside senior subject experts for Physics, Chemistry, Biology, English, Commerce & Junior Wings.",
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Top Mentors", path: "/faculty/" },
+    ],
+  }}
+>
+  <section class="hero-wave-bg py-14 sm:py-16 border-b border-[#0B535C]/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="inline-block bg-[#FFD13B] text-[#0B535C] text-xs font-extrabold uppercase tracking-wider px-4 py-1.5 rounded-full">
+        11 Subject Specialists • Bichhiya, Gorakhpur
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-extrabold text-[#0B535C] mt-4">
+        Learn Directly From <span class="text-[#FF6B35]">Dedicated Mentors</span>
+      </h1>
+      <p class="text-sm sm:text-base text-[#526370] max-w-2xl mx-auto mt-3">
+        Every subject at Shiksha Dham is taught by experienced specialists who mentor students individually until concepts become effortless.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <!-- Director Feature Card -->
+      {director && (
+        <div class="rounded-3xl bg-[#0B535C] text-white p-8 sm:p-10 shadow-xl flex flex-col md:flex-row items-center gap-8">
+          <img
+            src="/assets/sp_sir.jpg"
+            alt="S. P. Sir - Founder and Director Shiksha Dham Gorakhpur"
+            width="200"
+            height="200"
+            class="w-44 h-44 rounded-3xl object-cover object-top border-4 border-[#FFD13B] shrink-0 shadow-lg"
+          />
+          <div class="space-y-3 text-center md:text-left">
+            <div class="flex flex-wrap justify-center md:justify-start gap-2">
+              <span class="bg-[#FFD13B] text-[#0B535C] text-xs font-extrabold px-3 py-1 rounded-full">
+                {director.role}
+              </span>
+              <span class="bg-white/15 text-white text-xs font-bold px-3 py-1 rounded-full">
+                {director.qualification} • {director.experience}
+              </span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold">{director.name}</h2>
+            <p class="text-sm font-semibold text-[#FFD13B]">{director.subject}</p>
+            <p class="text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl">
+              "{director.quote}"
+            </p>
+          </div>
+        </div>
+      )}
+
+      <!-- Group Team Photo -->
+      <div class="rounded-3xl bg-[#FFF9EE] border-2 border-[#0B535C]/15 p-6 flex flex-col md:flex-row items-center gap-6">
+        <img
+          src="/assets/real_teachers.jpg"
+          alt="Shiksha Dham Gorakhpur 11-member faculty team"
+          width="420"
+          height="260"
+          loading="lazy"
+          class="w-full md:w-80 h-52 rounded-2xl object-cover border border-[#0B535C]/20 shrink-0"
+        />
+        <div class="space-y-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#FF6B35]">
+            10+ Years Unified Team (Formerly Disha Classes)
+          </span>
+          <h3 class="text-2xl font-extrabold text-[#0B535C]">
+            Stable, Subject-Specialized Mentorship Across Every Wing
+          </h3>
+          <p class="text-sm text-[#526370] leading-relaxed">
+            From Playway & Junior Wings foundations to Class 10 Maths/Science, Class 12 PCM/PCB/Commerce, and Spoken English — each wing is led by full-time subject educators.
+          </p>
+        </div>
+      </div>
+
+      <!-- Remaining 10 Faculty Cards -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
+        {team.map((member) => (
+          <article
+            class:list={[
+              "rounded-3xl border-2 p-5 bg-white text-center flex flex-col justify-between shadow-2xs hover:shadow-lg transition",
+              member.accent === "teal" && "border-[#0B535C]/30",
+              member.accent === "tangerine" && "border-[#FF6B35]/35",
+              member.accent === "purple" && "border-[#7B52B0]/30",
+              member.accent === "yellow" && "border-[#FFD13B]",
+            ]}
+          >
+            <div>
+              <div class="w-16 h-16 mx-auto rounded-2xl bg-[#FFF9EE] border border-[#0B535C]/15 text-[#0B535C] font-extrabold text-xl flex items-center justify-center mb-3">
+                {member.initials}
+              </div>
+              <h3 class="text-lg font-extrabold text-[#0B535C]">{member.name}</h3>
+              <p class="text-xs font-bold text-[#FF6B35] mt-1">{member.subject}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 text-xs font-bold text-[#7B52B0]">
+              {member.experience}
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- Join Faculty CTA -->
+      <div class="rounded-3xl bg-[#0B535C] text-white p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div>
+          <h3 class="text-2xl font-extrabold">Passionate About Teaching in Gorakhpur?</h3>
+          <p class="text-sm text-slate-200 mt-1">
+            Apply for classroom batches in Bichhiya or verified home tutor openings (₹15,000 – ₹45,000/month).
+          </p>
+        </div>
+        <a href="/careers/" class="btn-pill bg-[#FF6B35] hover:bg-[#E5531E] text-white text-sm shrink-0">
+          Apply at Teacher Careers →
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

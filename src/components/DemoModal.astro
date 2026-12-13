@@ -1,0 +1,221 @@
+---
+import { getLocalityClusters, SITE_INFO } from "@/lib/catalog";
+
+const localities = getLocalityClusters();
+---
+
+<dialog
+  id="demoDialog"
+  closedby="any"
+  aria-labelledby="demoModalTitle"
+  class="m-auto w-[calc(100%-2rem)] max-w-lg rounded-3xl border-2 border-[#0B535C]/15 bg-white p-0 shadow-2xl text-[#172B3A]"
+>
+  <div class="bg-[#0B535C] text-white px-6 py-5 rounded-t-[1.35rem] flex items-start justify-between gap-4">
+    <div>
+      <span class="inline-block bg-[#FFD13B] text-[#0B535C] text-[11px] font-extrabold uppercase tracking-wider px-3 py-0.5 rounded-full mb-1.5">
+        3-Day Free Trial Class
+      </span>
+      <h2 id="demoModalTitle" class="text-xl font-extrabold leading-tight">
+        Book Your Free Demo or Home Tutor
+      </h2>
+      <p class="text-xs text-slate-200 mt-1">
+        Bichhiya Coaching Campus or 1-on-1 Home Tuition across Gorakhpur
+      </p>
+    </div>
+    <button
+      type="button"
+      data-close-demo-modal
+      aria-label="Close booking dialog"
+      class="w-11 h-11 rounded-full bg-white/15 hover:bg-[#FF6B35] text-white flex items-center justify-center text-xl font-bold shrink-0 cursor-pointer transition"
+    >
+      ×
+    </button>
+  </div>
+
+  <form id="demoModalForm" class="p-6 space-y-4" novalidate>
+    <div id="demoModalStatus" role="status" aria-live="polite" hidden class="rounded-2xl p-4 bg-[#E8F4F5] border border-[#0B535C]/25 text-sm text-[#0B535C]"></div>
+
+    <div>
+      <label for="modalStudentName" class="block text-xs font-bold uppercase tracking-wider text-[#0B535C] mb-1.5">
+        Student Name <span aria-hidden="true" class="text-[#FF6B35]">*</span>
+      </label>
+      <input
+        id="modalStudentName"
+        name="studentName"
+        type="text"
+        required
+        autocomplete="name"
+        placeholder="Enter student full name"
+        class="w-full min-h-[48px] px-4 py-2.5 rounded-xl border border-slate-300 bg-[#FFF9EE]/40 text-[#172B3A]"
+      />
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-4">
+      <div>
+        <label for="modalPhone" class="block text-xs font-bold uppercase tracking-wider text-[#0B535C] mb-1.5">
+          Mobile / WhatsApp <span aria-hidden="true" class="text-[#FF6B35]">*</span>
+        </label>
+        <input
+          id="modalPhone"
+          name="phone"
+          type="tel"
+          required
+          inputmode="numeric"
+          autocomplete="tel"
+          aria-describedby="modalPhoneHelp"
+          placeholder="10-digit mobile number"
+          class="w-full min-h-[48px] px-4 py-2.5 rounded-xl border border-slate-300 bg-[#FFF9EE]/40 text-[#172B3A]"
+        />
+        <span id="modalPhoneHelp" class="block text-[11px] text-[#526370] mt-1">10 digits (e.g. 9621737794)</span>
+      </div>
+
+      <div>
+        <label for="modalClass" class="block text-xs font-bold uppercase tracking-wider text-[#0B535C] mb-1.5">
+          Class / Program <span aria-hidden="true" class="text-[#FF6B35]">*</span>
+        </label>
+        <select
+          id="modalClass"
+          name="studentClass"
+          required
+          class="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border border-slate-300 bg-[#FFF9EE]/40 text-[#172B3A]"
+        >
+          <option value="Class 9th & 10th (Maths & Science)">Class 9th & 10th (Maths & Science)</option>
+          <option value="Playway / Nursery–UKG (₹1000/mo)">Playway / Nursery–UKG (₹1,000/mo)</option>
+          <option value="Junior Wings 1st–5th (₹1000/mo)">Junior Wings 1st–5th (₹1,000/mo)</option>
+          <option value="Class 6th–8th All Subjects (₹1000/mo)">Class 6th–8th All Subjects (₹1,000/mo)</option>
+          <option value="Class 11th & 12th Science (PCM/PCB)">Class 11th & 12th Science (PCM/PCB)</option>
+          <option value="Class 11th & 12th Commerce">Class 11th & 12th Commerce</option>
+          <option value="CUET / NDA / B.Sc. Nursing / CA">CUET / NDA / B.Sc. Nursing / CA</option>
+          <option value="Navodaya / CHS / Sainik / NTSE">Navodaya / CHS / Sainik / NTSE</option>
+          <option value="Spoken English Mastery (3 Months)">Spoken English Mastery (₹5,999)</option>
+          <option value="1-on-1 Home Tuition (Gorakhpur)">1-on-1 Home Tuition (Gorakhpur)</option>
+        </select>
+      </div>
+    </div>
+
+    <div>
+      <label for="modalLocality" class="block text-xs font-bold uppercase tracking-wider text-[#0B535C] mb-1.5">
+        Gorakhpur Area / Preferred Mode
+      </label>
+      <input
+        id="modalLocality"
+        name="locality"
+        type="text"
+        list="gorakhpurLocalityList"
+        placeholder="e.g. Bichhiya Campus, Mohaddipur, Golghar, Rapti Nagar"
+        class="w-full min-h-[48px] px-4 py-2.5 rounded-xl border border-slate-300 bg-[#FFF9EE]/40 text-[#172B3A]"
+      />
+      <datalist id="gorakhpurLocalityList">
+        <option value="Bichhiya Coaching Campus (PAC Camp)" />
+        {localities.flatMap((c) => c.neighborhoods).map((area) => (
+          <option value={`${area}, Gorakhpur`} />
+        ))}
+      </datalist>
+    </div>
+
+    <div class="pt-1 flex flex-col sm:flex-row gap-3">
+      <button
+        type="submit"
+        class="btn-pill flex-1 bg-[#FF6B35] hover:bg-[#E5531E] text-white text-sm shadow-md shadow-[#FF6B35]/20 cursor-pointer"
+      >
+        Book Free Demo Seat →
+      </button>
+      <a
+        href={`tel:${SITE_INFO.primaryPhone}`}
+        class="btn-pill bg-[#FFF9EE] hover:bg-[#FFD13B]/30 text-[#0B535C] border border-[#0B535C]/20 text-sm"
+      >
+        Call {SITE_INFO.primaryPhone}
+      </a>
+    </div>
+  </form>
+</dialog>
+
+<script>
+  import { submitLead } from "@/lib/leads";
+
+  const dialog = document.getElementById("demoDialog") as HTMLDialogElement | null;
+  const openTriggers = document.querySelectorAll("[data-open-demo-modal]");
+  const closeTriggers = document.querySelectorAll("[data-close-demo-modal]");
+  const modalForm = document.getElementById("demoModalForm") as HTMLFormElement | null;
+  const statusBox = document.getElementById("demoModalStatus");
+  const classSelect = document.getElementById("modalClass") as HTMLSelectElement | null;
+  const localityInput = document.getElementById("modalLocality") as HTMLInputElement | null;
+
+  openTriggers.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (!dialog) return;
+      const presetClass = btn.getAttribute("data-preset-class");
+      const presetArea = btn.getAttribute("data-preset-locality");
+      if (presetClass && classSelect) classSelect.value = presetClass;
+      if (presetArea && localityInput) localityInput.value = presetArea;
+      dialog.showModal();
+    });
+  });
+
+  closeTriggers.forEach((btn) => {
+    btn.addEventListener("click", () => dialog?.close());
+  });
+
+  // Safari fallback for declarative light-dismiss closedby="any"
+  if (dialog && !("closedBy" in HTMLDialogElement.prototype)) {
+    dialog.addEventListener("click", (event) => {
+      if (event.target !== dialog) return;
+      const rect = dialog.getBoundingClientRect();
+      const inside =
+        rect.top <= event.clientY &&
+        event.clientY <= rect.top + rect.height &&
+        rect.left <= event.clientX &&
+        event.clientX <= rect.left + rect.width;
+      if (!inside) dialog.close();
+    });
+  }
+
+  if (modalForm && statusBox) {
+    modalForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const submitBtn = modalForm.querySelector('button[type="submit"]') as HTMLButtonElement | null;
+      const data = new FormData(modalForm);
+      const studentName = String(data.get("studentName") || "");
+      const phone = String(data.get("phone") || "");
+      const studentClass = String(data.get("studentClass") || "");
+      const locality = String(data.get("locality") || "");
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Booking your demo...";
+      }
+
+      const result = await submitLead({
+        studentName,
+        phone,
+        studentClass,
+        locality,
+        formSource: "Quick Demo Modal",
+      });
+
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Book Free Demo Seat →";
+      }
+
+      statusBox.removeAttribute("hidden");
+      if (!result.ok) {
+        statusBox.className = "rounded-2xl p-4 bg-red-50 border border-red-200 text-sm text-red-800";
+        statusBox.textContent = result.error;
+        const firstInvalid = modalForm.querySelector("input:invalid") as HTMLElement | null;
+        firstInvalid?.focus();
+        return;
+      }
+
+      statusBox.className = "rounded-2xl p-4 bg-[#E8F4F5] border border-[#0B535C]/25 text-sm text-[#0B535C]";
+      statusBox.innerHTML = `
+        <p class="font-bold">Demo seat reserved for ${studentName}!</p>
+        <p class="text-xs mt-1">Our academic team will call <strong>${result.normalizedPhone}</strong> shortly. Need faster confirmation?</p>
+        <a href="${result.whatsappUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 mt-2.5 bg-[#0B535C] text-white text-xs font-bold px-3.5 py-2 rounded-full">
+          Confirm on WhatsApp Now →
+        </a>
+      `;
+      modalForm.reset();
+    });
+  }
+</script>

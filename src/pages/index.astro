@@ -1,0 +1,468 @@
+---
+import { Image } from "astro:assets";
+import heroIllustration from "@/assets/hero-students.jpg";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import CourseTrackCard from "@/components/CourseTrackCard.astro";
+import FaqSection from "@/components/FaqSection.astro";
+import LeadForm from "@/components/LeadForm.astro";
+import {
+  getCourses,
+  getFaculty,
+  getLocalityClusters,
+  SITE_INFO,
+} from "@/lib/catalog";
+
+const courses = getCourses();
+const faculty = getFaculty();
+const localities = getLocalityClusters();
+
+const homeFaqs = [
+  {
+    question: "Are Shiksha Dham and Disha Classes in Bichhiya the same institute?",
+    answer:
+      "Yes! After 10+ years of trusted results as Disha Classes in Bichhiya, Gorakhpur, Director S. P. Sir and the entire 11-member faculty team expanded into a modern campus as शिक्षा DHAM (PAC Camp Near Union ATM, North Lane, Bichhiya) with 100-mark weekly testing and city-wide home tuition.",
+  },
+  {
+    question: "What makes Shiksha Dham one of the best coaching institutes in Gorakhpur?",
+    answer:
+      "We focus on depth instead of crowded batches: Class 9 & 10 dedicate 100% of time to Maths & Science, every student takes a 100-mark monthly test series (30+30+40), and consistent performers earn up to a 50% fee waiver.",
+  },
+  {
+    question: "Do you provide 1-on-1 home tuition across all Gorakhpur localities?",
+    answer:
+      "Yes. We dispatch background-verified tutors within 24 hours across Bichhiya, Mohaddipur, Betiahata, Golghar, Civil Lines, Basharatpur, Rapti Nagar, Asuran, Gorakhnath, Kunraghat, AIIMS, Taramandal, and Rustampur.",
+  },
+  {
+    question: "Is a free demo class available before paying coaching fees?",
+    answer:
+      "Yes, every new student gets a 3-day free trial class at our Bichhiya campus or a free trial home tutor session before paying any fee.",
+  },
+];
+
+const featureCards = [
+  {
+    title: "Classroom Coaching",
+    desc: "Playway to Class 12 (CBSE, ICSE, UP Board) plus dedicated Class 9–10 Maths & Science mastery.",
+    border: "border-[#0B535C]/35 bg-[#E8F4F5]/70",
+    iconBg: "bg-white border border-[#0B535C]/20",
+    iconSrc: "/assets/icons/icon-coaching.png",
+    href: "/best-coaching-in-gorakhpur/",
+  },
+  {
+    title: "1-on-1 Home Tuition",
+    desc: "Verified subject tutors across 35+ Gorakhpur neighborhoods arranged within 24 hours.",
+    border: "border-[#FF6B35]/40 bg-[#FFF1EB]/80",
+    iconBg: "bg-white border border-[#FF6B35]/25",
+    iconSrc: "/assets/icons/icon-home-tuition.png",
+    href: "/home-tuition-in-gorakhpur/",
+  },
+  {
+    title: "100-Mark Weekly Tests",
+    desc: "2 Weekly Tests (30+30) + 1 Monthly Test (40) with parent reports & up to 50% fee waiver.",
+    border: "border-[#7B52B0]/40 bg-[#F3EEF9]/80",
+    iconBg: "bg-white border border-[#7B52B0]/25",
+    iconSrc: "/assets/icons/icon-mock-tests.png",
+    href: "/scholarship-test/",
+  },
+  {
+    title: "Top Mentors Team",
+    desc: "Led by S. P. Sir (M.Sc. Maths, B.Ed • 13+ yrs) alongside 10 dedicated subject specialists.",
+    border: "border-[#FFD13B] bg-[#FFF9E2]/90",
+    iconBg: "bg-white border border-[#FFD13B]",
+    iconSrc: "/assets/icons/icon-mentors.png",
+    href: "/faculty/",
+  },
+];
+
+const fiveSteps = [
+  {
+    num: "01",
+    title: "Learn",
+    subtitle: "Concept Clarity",
+    detail: "NCERT-first interactive lectures with real-world examples so fundamentals stick.",
+    tone: "border-[#0B535C]/30 bg-[#E8F4F5]/50",
+    pill: "bg-[#0B535C] text-white",
+  },
+  {
+    num: "02",
+    title: "Practice",
+    subtitle: "Daily Assignments",
+    detail: "Structured worksheets, printed notes, and regular homework review in every batch.",
+    tone: "border-[#FF6B35]/30 bg-[#FFF1EB]/60",
+    pill: "bg-[#FF6B35] text-white",
+  },
+  {
+    num: "03",
+    title: "Test",
+    subtitle: "100-Mark Matrix",
+    detail: "Two 30-mark weekly tests plus one 40-mark monthly test (board pattern after Sept).",
+    tone: "border-[#7B52B0]/30 bg-[#F3EEF9]/60",
+    pill: "bg-[#7B52B0] text-white",
+  },
+  {
+    num: "04",
+    title: "Analysis",
+    subtitle: "1-on-1 Doubt Clinics",
+    detail: "Error tracking per chapter so weak areas turn into high-scoring strengths.",
+    tone: "border-[#FFD13B] bg-[#FFF9E2]/70",
+    pill: "bg-[#FFD13B] text-[#0B535C]",
+  },
+  {
+    num: "05",
+    title: "Success",
+    subtitle: "Ranks & 50% Waiver",
+    detail: "Top board results, medals, and a 50% fee waiver on 3 consecutive certificates.",
+    tone: "border-[#0B535C] bg-[#0B535C] text-white",
+    pill: "bg-[#FFD13B] text-[#0B535C]",
+  },
+];
+---
+
+<BaseLayout
+  seo={{
+    path: "/",
+    title: "Shiksha Dham Gorakhpur (Formerly Disha Classes) | Best Coaching & Home Tuition",
+    description:
+      "Shiksha Dham Gorakhpur (formerly Disha Classes, Bichhiya) — Playway to 12th coaching, Class 9–10 Maths & Science specialist, CUET/NDA/Navodaya & 1-on-1 Home Tuition across Gorakhpur. Call 9621737794.",
+    includeOrganization: true,
+    breadcrumbs: [{ name: "Home", path: "/" }],
+    faqs: homeFaqs,
+  }}
+>
+  <!-- ================= HERO SECTION (Reference-Matched Cream & Bold Teal/Tangerine UI) ================= -->
+  <section class="hero-wave-bg pt-10 pb-10 sm:pt-14 sm:pb-12 border-b border-[#0B535C]/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <!-- Left Content -->
+        <div class="lg:col-span-6 space-y-5">
+          <div class="inline-flex items-center gap-2 bg-[#FFD13B] text-[#0B535C] px-4 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider shadow-xs">
+            <img src="/assets/icons/icon-rocket.png" alt="" width="20" height="20" class="w-5 h-5 object-contain shrink-0" />
+            <span>Gorakhpur's #1 Coaching & Home Tuition • Formerly Disha Classes</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight leading-[1.08]">
+            <span class="block text-[#0B535C]">LEARN SMARTER,</span>
+            <span class="block text-[#FF6B35]">SCORE HIGHER</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-[#526370] leading-relaxed max-w-xl">
+            Unlock top academic results with concept-first classroom batches (Playway–12th, Class 9–10 Maths & Science, CUET, NDA, Navodaya) and verified 1-on-1 home tutors across Gorakhpur.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-1">
+            <button
+              type="button"
+              data-open-demo-modal
+              class="btn-pill bg-[#FF6B35] hover:bg-[#E5531E] text-white text-sm sm:text-base shadow-lg shadow-[#FF6B35]/25 px-6 cursor-pointer"
+            >
+              <span>Start Learning For Free</span>
+              <span aria-hidden="true">→</span>
+            </button>
+            <a
+              href="/home-tuition-in-gorakhpur/"
+              class="btn-pill bg-[#7B52B0] hover:bg-[#633D95] text-white text-sm sm:text-base shadow-lg shadow-[#7B52B0]/20 px-6"
+            >
+              <span aria-hidden="true">▶</span>
+              <span>Find a Home Tutor</span>
+            </a>
+          </div>
+
+          <!-- Social Proof Row -->
+          <div class="pt-2 flex flex-wrap items-center gap-4">
+            <div>
+              <p class="text-xs font-bold text-[#0B535C]">Loved by 1,000+ Gorakhpur Students</p>
+              <div class="flex items-center gap-2.5 mt-1.5">
+                <div class="flex -space-x-2">
+                  {["AS", "PS", "RV", "KM", "SK"].map((init, i) => (
+                    <span
+                      class:list={[
+                        "w-8 h-8 rounded-full border-2 border-[#FFF9EE] flex items-center justify-center text-[10px] font-extrabold text-white",
+                        i % 4 === 0 && "bg-[#0B535C]",
+                        i % 4 === 1 && "bg-[#FF6B35]",
+                        i % 4 === 2 && "bg-[#7B52B0]",
+                        i % 4 === 3 && "bg-[#FFD13B] text-[#0B535C]!",
+                      ]}
+                    >
+                      {init}
+                    </span>
+                  ))}
+                </div>
+                <a
+                  href={SITE_INFO.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs font-bold text-[#0B535C] hover:text-[#FF6B35] transition"
+                >
+                  <span class="text-[#F59E0B] text-sm">★★★★★</span>{" "}
+                  <span>{SITE_INFO.ratingValue}/5 ({SITE_INFO.ratingCount}+ Google Reviews)</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Illustration (LCP Image) -->
+        <div class="lg:col-span-6 flex justify-center">
+          <Image
+            src={heroIllustration}
+            alt="Students learning together with books, laptop, and graduation goals at Shiksha Dham Gorakhpur"
+            widths={[480, 760, 1024]}
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            loading="eager"
+            fetchpriority="high"
+            class="w-full max-w-xl rounded-3xl mix-blend-multiply"
+          />
+        </div>
+      </div>
+
+      <!-- 4 Floating Feature Cards (Exact 4 Reference Accent Borders) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
+        {featureCards.map((card) => (
+          <a
+            href={card.href}
+            class:list={[
+              "group rounded-2xl border-2 p-5 transition-all hover:-translate-y-1 hover:shadow-lg flex flex-col justify-between bg-white",
+              card.border,
+            ]}
+          >
+            <div>
+              <div class:list={["w-14 h-14 rounded-2xl flex items-center justify-center p-1.5 mb-3 shadow-xs", card.iconBg]}>
+                <img src={card.iconSrc} alt="" width="44" height="44" class="w-11 h-11 object-contain" />
+              </div>
+              <h2 class="text-base font-extrabold text-[#0B535C] group-hover:text-[#FF6B35] transition">
+                {card.title}
+              </h2>
+              <p class="text-xs text-[#526370] mt-1.5 leading-relaxed">{card.desc}</p>
+            </div>
+            <span class="text-xs font-bold text-[#0B535C] mt-3 inline-flex items-center gap-1">
+              Explore <span>→</span>
+            </span>
+          </a>
+        ))}
+      </div>
+
+      <!-- Bottom Deep Teal Announcement Ribbon -->
+      <div class="mt-6 rounded-2xl bg-[#0B535C] text-white px-5 py-4 sm:px-8 flex flex-col md:flex-row items-center justify-between gap-4 shadow-lg">
+        <div class="flex items-center gap-3 text-center md:text-left">
+          <img src="/assets/icons/icon-trophy.png" alt="" width="28" height="28" class="w-7 h-7 object-contain shrink-0 hidden sm:block" />
+          <p class="text-xs sm:text-sm font-extrabold tracking-wide">
+            SHIKSHA DHAM PRATIBHA KHOJ & SCHOLARSHIP TEST 2026-27 •{" "}
+            <span class="text-[#FFD13B]">UP TO 50% FEE WAIVER</span> • APPLY NOW
+          </p>
+        </div>
+        <a
+          href="/scholarship-test/"
+          class="btn-pill bg-[#FF6B35] hover:bg-[#E5531E] text-white text-xs sm:text-sm px-5 py-2.5 min-h-[42px] shrink-0"
+        >
+          <span>Take Free Scholarship Test</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROGRAMS & SEO HUBS ================= -->
+  <section class="py-16 sm:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div>
+          <span class="inline-block bg-[#F3EEF9] text-[#7B52B0] text-xs font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-full">
+            Targeted Coaching Batches
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-[#0B535C] mt-3">
+            Programs Built for Board & Entrance Excellence
+          </h2>
+          <p class="text-sm sm:text-base text-[#526370] mt-2 max-w-2xl">
+            Every stage gets specialized mentors, transparent fees starting at ₹1,000/month, and a dedicated program page with full syllabus details.
+          </p>
+        </div>
+        <a
+          href="/best-coaching-in-gorakhpur/"
+          class="btn-pill bg-[#FFF9EE] hover:bg-[#FFD13B]/40 text-[#0B535C] border border-[#0B535C]/20 text-xs sm:text-sm shrink-0"
+        >
+          Why We're Best in Gorakhpur →
+        </a>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {courses.map((course, idx) => (
+          <CourseTrackCard course={course} index={idx} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 5-STEP LEARNING JOURNEY (Clean Fast Stepper, No Old Mascot) ================= -->
+  <section class="py-16 sm:py-20 bg-[#FFF9EE] border-y border-[#0B535C]/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="inline-block bg-[#FFD13B] text-[#0B535C] text-xs font-extrabold uppercase tracking-wider px-4 py-1.5 rounded-full">
+          Our 5-Step Success Framework
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-[#0B535C] mt-3">
+          From Daily Clarity to Board Toppers
+        </h2>
+        <p class="text-sm sm:text-base text-[#526370] mt-2">
+          A disciplined five-stage system crafted by S. P. Sir over 13+ years of teaching Mathematics and mentoring Gorakhpur students.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        {fiveSteps.map((step) => (
+          <div class:list={["rounded-3xl border-2 p-5 flex flex-col justify-between shadow-xs", step.tone]}>
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class:list={["text-xs font-extrabold px-2.5 py-1 rounded-full", step.pill]}>
+                  Step {step.num}
+                </span>
+              </div>
+              <h3 class="text-xl font-extrabold">{step.title}</h3>
+              <p class="text-xs font-bold opacity-80 mt-0.5">{step.subtitle}</p>
+              <p class="text-xs mt-3 leading-relaxed opacity-90">{step.detail}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GORAKHPUR & HOME TUITION SPOTLIGHT ================= -->
+  <section class="py-16 sm:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl bg-[#0B535C] text-white p-8 sm:p-12 shadow-xl">
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <span class="inline-block bg-[#FFD13B] text-[#0B535C] text-xs font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full">
+              Gorakhpur City-Wide Coverage
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold leading-tight">
+              Need 1-on-1 Home Tuition or Offline Coaching in Gorakhpur?
+            </h2>
+            <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+              Visit our Bichhiya coaching center (PAC Camp Near Union ATM) or book a verified home tutor within 24 hours across every major Gorakhpur locality.
+            </p>
+            <div class="flex flex-wrap gap-2 pt-2">
+              {localities.map((loc) => (
+                <a
+                  href={loc.slug}
+                  class="text-xs font-semibold px-3.5 py-2 rounded-full bg-white/10 hover:bg-[#FF6B35] text-white border border-white/15 transition"
+                >
+                  {loc.name} →
+                </a>
+              ))}
+            </div>
+          </div>
+          <div class="lg:col-span-5 flex flex-col gap-3 bg-white/10 border border-white/15 rounded-2xl p-6">
+            <h3 class="text-xl font-extrabold text-[#FFD13B]">Explore Gorakhpur Pages</h3>
+            <p class="text-xs text-slate-200 leading-relaxed">
+              Check local landmarks, nearby schools, commute time from Bichhiya HQ, and batch schedules for your neighborhood.
+            </p>
+            <a href="/gorakhpur/" class="btn-pill bg-[#FF6B35] hover:bg-[#E5531E] text-white text-sm">
+              Open Gorakhpur City Hub →
+            </a>
+            <a href="/home-tuition-in-gorakhpur/" class="btn-pill bg-white text-[#0B535C] hover:bg-[#FFF9EE] text-sm">
+              Book 1-on-1 Home Tutor
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MENTORS PREVIEW ================= -->
+  <section class="py-16 sm:py-20 bg-[#FFF9EE]/60 border-t border-[#0B535C]/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="inline-block bg-[#E8F4F5] text-[#0B535C] text-xs font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full">
+            11 Subject Specialists
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-[#0B535C] mt-3">
+            Guided by S. P. Sir & Experienced Mentors
+          </h2>
+        </div>
+        <a href="/faculty/" class="btn-pill bg-[#0B535C] text-white text-xs sm:text-sm shrink-0">
+          Meet All 11 Faculty Mentors →
+        </a>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Director Highlight -->
+        <div class="lg:col-span-6 bg-white rounded-3xl border-2 border-[#0B535C]/20 p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-6 shadow-sm">
+          <img
+            src="/assets/sp_sir.jpg"
+            alt="S. P. Sir - Director and Maths Mentor at Shiksha Dham Gorakhpur"
+            width="160"
+            height="160"
+            loading="lazy"
+            class="w-36 h-36 rounded-2xl object-cover object-top border-4 border-[#FFD13B] shrink-0 shadow-md"
+          />
+          <div>
+            <span class="inline-block bg-[#FFD13B] text-[#0B535C] text-[11px] font-extrabold px-3 py-0.5 rounded-full">
+              Founder & Chief Mentor
+            </span>
+            <h3 class="text-2xl font-extrabold text-[#0B535C] mt-2">S. P. Sir</h3>
+            <p class="text-xs font-bold text-[#FF6B35]">M.Sc. (Maths), B.Ed • 13+ Years Experience</p>
+            <p class="text-sm text-[#526370] mt-2.5 leading-relaxed">
+              "{faculty[0]?.quote}"
+            </p>
+          </div>
+        </div>
+
+        <!-- Team Preview -->
+        <div class="lg:col-span-6 grid grid-cols-2 sm:grid-cols-3 gap-3">
+          {faculty.slice(1, 7).map((member) => (
+            <div class="bg-white rounded-2xl border border-[#0B535C]/15 p-4 flex flex-col justify-between shadow-2xs">
+              <div>
+                <div class="w-10 h-10 rounded-xl bg-[#FFF9EE] border border-[#FF6B35]/30 text-[#0B535C] font-extrabold text-sm flex items-center justify-center mb-2.5">
+                  {member.initials}
+                </div>
+                <h4 class="font-extrabold text-sm text-[#0B535C]">{member.name}</h4>
+                <p class="text-[11px] font-semibold text-[#7B52B0] mt-0.5">{member.subject.split("(")[0]}</p>
+              </div>
+              <span class="text-[11px] font-bold text-[#526370] mt-2">{member.experience}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ SECTION ================= -->
+  <FaqSection faqs={homeFaqs} />
+
+  <!-- ================= INLINE DEMO & COUNSELING ================= -->
+  <section class="py-16 sm:py-20 bg-white border-t border-[#0B535C]/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-5 space-y-5">
+          <span class="inline-block bg-[#FFF1EB] text-[#FF6B35] text-xs font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full">
+            Visit Bichhiya Campus
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-[#0B535C]">
+            Start With a 3-Day Free Trial Class
+          </h2>
+          <p class="text-sm sm:text-base text-[#526370] leading-relaxed">
+            Experience our classroom discipline, printed study material, and S. P. Sir's concept teaching before making any commitment.
+          </p>
+          <div class="rounded-2xl bg-[#FFF9EE] border border-[#0B535C]/15 p-5 space-y-2 text-sm">
+            <p><strong class="text-[#0B535C]">Address:</strong> {SITE_INFO.address.street}, {SITE_INFO.address.city} - {SITE_INFO.address.postalCode}</p>
+            <p><strong class="text-[#0B535C]">Official Desk:</strong> <a href={`tel:${SITE_INFO.primaryPhone}`} class="font-extrabold text-[#FF6B35] underline">{SITE_INFO.primaryPhone}</a></p>
+            <p><strong class="text-[#0B535C]">Timings:</strong> {SITE_INFO.hours.weekdays}</p>
+          </div>
+          <a
+            href="/gallery/"
+            class="inline-flex items-center gap-2 text-sm font-extrabold text-[#0B535C] hover:text-[#FF6B35]"
+          >
+            <span>See Real Classroom & Test Photos in Gallery</span>
+            <span>→</span>
+          </a>
+        </div>
+
+        <div class="lg:col-span-7">
+          <LeadForm formSource="Homepage Bottom Form" />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,84 @@
+---
+import "@/styles/global.css";
+import Navbar from "@/components/Navbar.astro";
+import Footer from "@/components/Footer.astro";
+import DemoModal from "@/components/DemoModal.astro";
+import MobileActionBar from "@/components/MobileActionBar.astro";
+import { buildSeoHead, type SeoPageInput } from "@/lib/seo";
+import { SITE_INFO } from "@/lib/catalog";
+
+interface Props {
+  seo: SeoPageInput;
+}
+
+const { seo: seoInput } = Astro.props;
+const seo = buildSeoHead(seoInput);
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{seo.title}</title>
+
+    <meta name="title" content={seo.title} />
+    <meta name="description" content={seo.description} />
+    <meta name="keywords" content={seo.keywords} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <link rel="canonical" href={seo.canonicalUrl} />
+
+    <!-- Geo Tags for Gorakhpur -->
+    <meta name="geo.region" content="IN-UP" />
+    <meta name="geo.placename" content="Gorakhpur" />
+    <meta name="geo.position" content={`${SITE_INFO.geo.lat};${SITE_INFO.geo.lng}`} />
+    <meta name="ICBM" content={`${SITE_INFO.geo.lat}, ${SITE_INFO.geo.lng}`} />
+
+    <!-- Icons -->
+    <link rel="icon" type="image/png" href="/assets/favicon.png" />
+    <link rel="apple-touch-icon" href="/assets/logo_nav.png" />
+
+    <!-- Open Graph & Twitter -->
+    <meta property="og:type" content={seo.ogType} />
+    <meta property="og:url" content={seo.canonicalUrl} />
+    <meta property="og:site_name" content={`${SITE_INFO.hindiBrand} Gorakhpur (Formerly Disha Classes)`} />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content={seo.title} />
+    <meta property="og:description" content={seo.description} />
+    <meta property="og:image" content={seo.ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={seo.title} />
+    <meta name="twitter:description" content={seo.description} />
+    <meta name="twitter:image" content={seo.ogImage} />
+
+    <!-- Author / Designer -->
+    <meta name="author" content={SITE_INFO.creator.name} />
+
+    <!-- Fonts (Plus Jakarta Sans + Noto Sans Devanagari) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    {seo.jsonLdGraph.length > 0 && (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": seo.jsonLdGraph,
+        })}
+      />
+    )}
+  </head>
+  <body class="min-h-screen flex flex-col bg-white text-[#172B3A]">
+    <Navbar currentPath={seoInput.path} />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+    <DemoModal />
+    <MobileActionBar />
+  </body>
+</html>

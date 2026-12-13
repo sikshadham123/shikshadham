@@ -1,0 +1,12 @@
+# Netlify Redirects for sikshadham.in
+/gallery.html   /gallery/                                    301
+/gallery        /gallery/                                    301
+/courses        /best-coaching-in-gorakhpur/                 301
+/fees           /fees/                                       301
+/careers        /careers/                                    301
+/contact        /contact/                                    301
+/home-tuition   /home-tuition-in-gorakhpur/                  301
+/bichhiya       /coaching-in-bichhiya-gorakhpur/             301
+/qr             /                                            301
+/standee        /                                            301
+/review_standee.html /                                       301

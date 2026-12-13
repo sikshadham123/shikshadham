@@ -1,0 +1,196 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import CourseTrackCard from "@/components/CourseTrackCard.astro";
+import FaqSection from "@/components/FaqSection.astro";
+import LeadForm from "@/components/LeadForm.astro";
+import { getCourses, SITE_INFO } from "@/lib/catalog";
+
+const courses = getCourses();
+
+const comparisonRows = [
+  {
+    criterion: "Class 9 & 10 Strategy",
+    shiksha: "100% dedicated Maths & Science mastery (no filler classes)",
+    typical: "Crowded general batches diluting focus across all subjects",
+  },
+  {
+    criterion: "Testing & Assessment",
+    shiksha: "Monthly 100-Mark Matrix (2×30 Weekly + 1×40 Monthly) + Board papers from Sept",
+    typical: "Irregular surprise quizzes without structured parent feedback",
+  },
+  {
+    criterion: "Merit Scholarships",
+    shiksha: "50% Fee Waiver on 3 consecutive certificates + Pratibha Khoj awards",
+    typical: "Rarely rewards ongoing monthly improvement",
+  },
+  {
+    criterion: "Faculty & Stability",
+    shiksha: "Director S. P. Sir (13+ yrs) + 10 specialist teachers (up to 15 yrs exp)",
+    typical: "Frequent mid-session faculty turnover",
+  },
+  {
+    criterion: "Home Tuition Backup",
+    shiksha: "Verified 1-on-1 home tutors across 35+ Gorakhpur areas within 24 hrs",
+    typical: "No verified home tutor support",
+  },
+  {
+    criterion: "Risk-Free Trial",
+    shiksha: "3-Day Free Demo Class before admission + transparent fees from ₹1,000/mo",
+    typical: "Upfront registration fees before trying classes",
+  },
+];
+
+const faqs = [
+  {
+    question: "Which is the best coaching in Gorakhpur for Class 9, 10, 11, and 12?",
+    answer:
+      "Shiksha Dham (formerly Disha Classes, Bichhiya) is rated 4.9/5 by 184+ students and parents on Google for its focused Class 9–10 Maths & Science batches, Class 11–12 Science & Commerce specialists, weekly 100-mark tests, and 3-day free demo policy.",
+  },
+  {
+    question: "Why do parents choose Shiksha Dham over larger coaching chains in Gorakhpur?",
+    answer:
+      "At Shiksha Dham, every learner receives personal attention directly under S. P. Sir and senior subject mentors (10–15 years experience), affordable monthly fees starting at ₹1,000, and up to 50% scholarship waivers for consistent test performers.",
+  },
+  {
+    question: "Can students also prepare for CUET, NDA, Navodaya, or CHS here?",
+    answer:
+      "Yes! Alongside board coaching, Shiksha Dham runs specialized batches for Navodaya/CHS/Sainik/NTSE (₹9,900 3-month batch) and CUET/NDA/B.Sc. Nursing/CA Foundation (₹18,000).",
+  },
+];
+---
+
+<BaseLayout
+  seo={{
+    path: "/best-coaching-in-gorakhpur/",
+    title: "Best Coaching in Gorakhpur (CBSE, ICSE, UP Board, CUET & NDA) | Shiksha Dham",
+    description:
+      "Looking for the best coaching in Gorakhpur? Discover why Shiksha Dham (formerly Disha Classes, Bichhiya) leads with a 4.9★ Google rating, 100-mark weekly test system, 50% merit scholarship, and 3-day free demo.",
+    includeOrganization: true,
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Best Coaching in Gorakhpur", path: "/best-coaching-in-gorakhpur/" },
+    ],
+    faqs,
+  }}
+>
+  <section class="hero-wave-bg py-14 sm:py-18 border-b border-[#0B535C]/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl space-y-5">
+        <span class="inline-block bg-[#FFD13B] text-[#0B535C] text-xs font-extrabold uppercase tracking-wider px-4 py-1.5 rounded-full">
+          4.9★ Rated (184+ Reviews) • 10+ Years Disha Classes Legacy
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-extrabold text-[#0B535C] leading-tight">
+          Why Shiksha Dham Is Trusted as the <span class="text-[#FF6B35]">Best Coaching in Gorakhpur</span>
+        </h1>
+        <p class="text-base sm:text-lg text-[#526370] leading-relaxed">
+          Real board results come from concept clarity, strict weekly testing, and personal mentorship — not overcrowded halls. Compare our transparent academic model and experience a 3-day free demo class at PAC Camp, Bichhiya.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-1">
+          <button type="button" data-open-demo-modal class="btn-pill bg-[#FF6B35] hover:bg-[#E5531E] text-white text-sm cursor-pointer">
+            Book 3-Day Free Demo →
+          </button>
+          <a href="/fees/" class="btn-pill bg-[#0B535C] hover:bg-[#073B42] text-white text-sm">
+            View Transparent Fee Structure
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison Table -->
+  <section class="py-16 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="inline-block bg-[#F3EEF9] text-[#7B52B0] text-xs font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full">
+          Honest Comparison
+        </span>
+        <h2 class="text-3xl font-extrabold text-[#0B535C] mt-3">
+          Shiksha Dham vs Typical Coaching Centers
+        </h2>
+      </div>
+
+      <div class="overflow-x-auto rounded-3xl border-2 border-[#0B535C]/20 shadow-md">
+        <table class="w-full text-left border-collapse min-w-[640px]">
+          <thead>
+            <tr class="bg-[#0B535C] text-white text-xs sm:text-sm uppercase tracking-wider">
+              <th class="p-4 sm:p-5">Academic Pillar</th>
+              <th class="p-4 sm:p-5 bg-[#FF6B35]">शिक्षा DHAM Gorakhpur</th>
+              <th class="p-4 sm:p-5">Typical Crowded Coaching</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-sm">
+            {comparisonRows.map((row) => (
+              <tr class="hover:bg-[#FFF9EE]/60">
+                <td class="p-4 sm:p-5 font-bold text-[#0B535C]">{row.criterion}</td>
+                <td class="p-4 sm:p-5 font-semibold text-[#172B3A] bg-[#FFF9EE]/50">✓ {row.shiksha}</td>
+                <td class="p-4 sm:p-5 text-[#526370]">{row.typical}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 100-Marks Matrix -->
+  <section class="py-16 bg-[#0B535C] text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="inline-block bg-[#FFD13B] text-[#0B535C] text-xs font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full">
+          Signature Evaluation System
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold mt-3">
+          Monthly 100-Marks Test Matrix & 50% Scholarship
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 text-center">
+        <div class="rounded-3xl bg-white/10 border border-white/15 p-6">
+          <p class="text-xs uppercase font-bold text-[#FFD13B]">Phase 1</p>
+          <p class="text-2xl font-extrabold mt-1">Weekly Test 1</p>
+          <p class="text-4xl font-extrabold text-[#FF6B35] mt-2">30 Marks</p>
+        </div>
+        <div class="rounded-3xl bg-white/10 border border-white/15 p-6">
+          <p class="text-xs uppercase font-bold text-[#FFD13B]">Phase 2</p>
+          <p class="text-2xl font-extrabold mt-1">Weekly Test 2</p>
+          <p class="text-4xl font-extrabold text-[#FF6B35] mt-2">30 Marks</p>
+        </div>
+        <div class="rounded-3xl bg-white/10 border border-white/15 p-6">
+          <p class="text-xs uppercase font-bold text-[#FFD13B]">Final Week</p>
+          <p class="text-2xl font-extrabold mt-1">Monthly Test</p>
+          <p class="text-4xl font-extrabold text-[#FFD13B] mt-2">40 Marks</p>
+        </div>
+      </div>
+
+      <div class="mt-8 rounded-2xl bg-[#FFD13B] text-[#0B535C] p-5 flex flex-col sm:flex-row items-center justify-between gap-4 font-extrabold text-sm">
+        <span>Total = 100 Marks Every Month • 3 Consecutive Certificates = 50% Fee Waiver!</span>
+        <a href="/scholarship-test/" class="btn-pill bg-[#0B535C] text-white text-xs px-5 py-2 min-h-[42px]">
+          View Scholarship Rules →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Programs Grid -->
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-extrabold text-[#0B535C] mb-8">Choose Your Course in Gorakhpur</h2>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {courses.map((course, idx) => (
+          <CourseTrackCard course={course} index={idx} showHighlights={false} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <FaqSection faqs={faqs} />
+
+  <section class="py-16 bg-white">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <LeadForm
+        heading="Experience Shiksha Dham With a 3-Day Free Demo"
+        formSource="Best Coaching in Gorakhpur Page"
+      />
+    </div>
+  </section>
+</BaseLayout>

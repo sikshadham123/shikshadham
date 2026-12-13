@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  --color-teal: #0B535C;
+  --color-teal-dark: #073B42;
+  --color-teal-soft: #E8F4F5;
+  --color-tangerine: #FF6B35;
+  --color-tangerine-dark: #E5531E;
+  --color-tangerine-soft: #FFF1EB;
+  --color-purple: #7B52B0;
+  --color-purple-dark: #633D95;
+  --color-purple-soft: #F3EEF9;
+  --color-yellow: #FFD13B;
+  --color-yellow-soft: #FFF9E2;
+  --color-cream: #FFF9EE;
+  --color-ink: #172B3A;
+  --color-muted: #526370;
+
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  --font-hindi: "Noto Sans Devanagari", "Plus Jakarta Sans", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FFFFFF;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Modern Web Guidance: prevent iOS zoom on form inputs & enforce visible focus */
+  input,
+  select,
+  textarea {
+    font: inherit;
+    font-size: max(1rem, 1em);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-tangerine);
+    outline-offset: 2px;
+  }
+
+  input:user-invalid,
+  select:user-invalid,
+  textarea:user-invalid {
+    border-color: #DC2626;
+  }
+
+  dialog::backdrop {
+    background-color: rgba(11, 83, 92, 0.58);
+    backdrop-filter: blur(4px);
+  }
+}
+
+.hero-wave-bg {
+  background-color: #FFF9EE;
+  background-image:
+    radial-gradient(circle at 8% 18%, rgba(255, 209, 59, 0.18) 0%, transparent 28%),
+    radial-gradient(circle at 92% 15%, rgba(123, 82, 176, 0.08) 0%, transparent 32%),
+    radial-gradient(circle at 80% 82%, rgba(255, 107, 53, 0.1) 0%, transparent 34%);
+}
+
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  font-weight: 700;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.btn-pill:hover {
+  transform: translateY(-1px);
+}
+
+.btn-pill:active {
+  transform: scale(0.98);
+}
+
+.visually-hidden {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}

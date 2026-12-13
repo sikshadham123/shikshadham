@@ -1,0 +1,88 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import LeadForm from "@/components/LeadForm.astro";
+import { SITE_INFO } from "@/lib/catalog";
+---
+
+<BaseLayout
+  seo={{
+    path: "/contact/",
+    title: "Contact & Visit Shiksha Dham Gorakhpur | Book 3-Day Free Demo",
+    description:
+      "Visit Shiksha Dham (formerly Disha Classes) at PAC Camp Near Union ATM, North Lane, Bichhiya, Gorakhpur - 273014. Call 9621737794, check timings, and book your 3-day free demo class.",
+    includeOrganization: true,
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Contact Us", path: "/contact/" },
+    ],
+  }}
+>
+  <section class="hero-wave-bg py-14 sm:py-16 border-b border-[#0B535C]/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="inline-block bg-[#FFD13B] text-[#0B535C] text-xs font-extrabold uppercase tracking-wider px-4 py-1.5 rounded-full">
+        PAC Camp, Bichhiya • Gorakhpur - 273014
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-extrabold text-[#0B535C] mt-4">
+        Visit Campus or Book Your <span class="text-[#FF6B35]">Free Demo</span>
+      </h1>
+      <p class="text-sm sm:text-base text-[#526370] max-w-2xl mx-auto mt-3">
+        Have questions about batches, fees, or 1-on-1 home tuition? Speak directly with S. P. Sir's academic desk.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-5 space-y-5">
+          <div class="rounded-3xl bg-[#0B535C] text-white p-7 space-y-5 shadow-lg">
+            <div>
+              <p class="text-xs font-bold uppercase text-[#FFD13B]">Campus Address</p>
+              <p class="text-sm sm:text-base font-semibold mt-1">
+                {SITE_INFO.address.street}, {SITE_INFO.address.city} - {SITE_INFO.address.postalCode} ({SITE_INFO.address.state})
+              </p>
+            </div>
+
+            <div>
+              <p class="text-xs font-bold uppercase text-[#FFD13B]">Official Call & WhatsApp</p>
+              <p class="text-lg font-extrabold mt-1">
+                <a href={`tel:${SITE_INFO.primaryPhone}`} class="hover:underline">+91 {SITE_INFO.primaryPhone}</a>
+              </p>
+              <p class="text-xs text-slate-300 mt-1">
+                Helplines: +91 8887954929, +91 9807281272
+              </p>
+            </div>
+
+            <div>
+              <p class="text-xs font-bold uppercase text-[#FFD13B]">Email</p>
+              <p class="text-sm mt-1">
+                <a href={`mailto:${SITE_INFO.email}`} class="underline">{SITE_INFO.email}</a>
+              </p>
+            </div>
+
+            <div>
+              <p class="text-xs font-bold uppercase text-[#FFD13B]">Institute Hours</p>
+              <p class="text-xs text-slate-200 mt-1">{SITE_INFO.hours.weekdays}</p>
+              <p class="text-xs text-slate-200">{SITE_INFO.hours.sunday}</p>
+            </div>
+
+            <div class="pt-2 flex flex-wrap gap-3">
+              <a
+                href={SITE_INFO.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-pill bg-[#FF6B35] text-white text-xs"
+              >
+                Open Google Maps & Rate 5★ →
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <LeadForm formSource="Contact Page Form" />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

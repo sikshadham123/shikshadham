@@ -1,0 +1,206 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import LeadForm from "@/components/LeadForm.astro";
+import { FEE_POLICIES, getAllCourseFees } from "@/lib/fees";
+import { SITE_INFO } from "@/lib/catalog";
+
+const fees = getAllCourseFees();
+---
+
+<BaseLayout
+  seo={{
+    path: "/fees/",
+    title: "Fee Structure 2026-27 & 50% Scholarship Calculator | Shiksha Dham Gorakhpur",
+    description:
+      "Check Shiksha Dham Gorakhpur official Session 2026-27 fee structure from ₹1,000/month (Playway–8th, Class 9–10 Maths & Science, 11–12 PCM/PCB/Commerce, CUET, NDA, Navodaya & Spoken English) plus 50% scholarship calculator.",
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Fee Structure", path: "/fees/" },
+    ],
+  }}
+>
+  <section class="hero-wave-bg py-14 sm:py-16 border-b border-[#0B535C]/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="inline-block bg-[#FFD13B] text-[#0B535C] text-xs font-extrabold uppercase tracking-wider px-4 py-1.5 rounded-full">
+        Transparent Session 2026-27 Fees
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-extrabold text-[#0B535C] mt-4">
+        Official <span class="text-[#FF6B35]">Fee Structure</span> & Scholarship Estimator
+      </h1>
+      <p class="text-sm sm:text-base text-[#526370] max-w-2xl mx-auto mt-3">
+        Fair, transparent fees starting at ₹1,000/month with a 3-day free trial class and up to 50% scholarship fee waivers.
+      </p>
+    </div>
+  </section>
+
+  <!-- Fee Table + Interactive Calculator -->
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+      <!-- Complete Fee Cards/Table -->
+      <div class="overflow-x-auto rounded-3xl border-2 border-[#0B535C]/20 shadow-md">
+        <table class="w-full text-left border-collapse min-w-[640px]">
+          <thead>
+            <tr class="bg-[#0B535C] text-white text-xs sm:text-sm uppercase tracking-wider">
+              <th class="p-4 sm:p-5">Program / Class</th>
+              <th class="p-4 sm:p-5">Category</th>
+              <th class="p-4 sm:p-5">Official Fee</th>
+              <th class="p-4 sm:p-5">Key Highlights</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-sm">
+            {fees.map((row) => (
+              <tr class="hover:bg-[#FFF9EE]/60">
+                <td class="p-4 sm:p-5 font-extrabold text-[#0B535C]">{row.label}</td>
+                <td class="p-4 sm:p-5">
+                  <span class="text-xs font-bold px-3 py-1 rounded-full bg-[#FFF9EE] border border-[#0B535C]/15 text-[#0B535C]">
+                    {row.category}
+                  </span>
+                </td>
+                <td class="p-4 sm:p-5 font-extrabold text-[#FF6B35]">{row.billingLabel}</td>
+                <td class="p-4 sm:p-5 text-xs text-[#526370]">
+                  <ul class="space-y-1">
+                    {row.highlights.map((h) => (
+                      <li>• {h}</li>
+                    ))}
+                  </ul>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive Scholarship Calculator + Fee Chart Image -->
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-6 rounded-3xl bg-[#FFF9EE] border-2 border-[#FFD13B] p-6 sm:p-8 shadow-sm space-y-5">
+          <span class="inline-block bg-[#0B535C] text-white text-xs font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full">
+            Interactive Calculator
+          </span>
+          <h2 class="text-2xl font-extrabold text-[#0B535C]">
+            Estimate Your 50% Scholarship Fee Waiver
+          </h2>
+
+          <div class="space-y-4">
+            <div>
+              <label for="calcBaseFee" class="block text-xs font-bold uppercase tracking-wider text-[#0B535C] mb-1.5">
+                Select Batch Monthly / Package Fee
+              </label>
+              <select
+                id="calcBaseFee"
+                class="w-full min-h-[48px] px-4 py-2.5 rounded-xl border border-[#0B535C]/25 bg-white font-semibold text-[#172B3A]"
+              >
+                <option value="1000">Playway / Junior Wings / Class 6–8 (₹1,000/mo)</option>
+                <option value="1200">Class 9th Maths & Science (₹1,200/mo)</option>
+                <option value="1500" selected>Class 10th Board Maths & Science (₹1,500/mo)</option>
+                <option value="2400">Class 11th–12th (3 Subjects @ ₹800 = ₹2,400/mo)</option>
+                <option value="9900">NTSE / Navodaya / CHS / Sainik (₹9,900)</option>
+                <option value="18000">CUET / NDA / B.Sc. Nursing / CA (₹18,000)</option>
+                <option value="5999">Spoken English Mastery (₹5,999)</option>
+              </select>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="calcCerts" class="block text-xs font-bold uppercase tracking-wider text-[#0B535C] mb-1.5">
+                  Consecutive Test Certificates
+                </label>
+                <input
+                  id="calcCerts"
+                  type="number"
+                  min="0"
+                  max="12"
+                  value="3"
+                  class="w-full min-h-[48px] px-4 py-2.5 rounded-xl border border-[#0B535C]/25 bg-white font-bold"
+                />
+              </div>
+              <div>
+                <label for="calcReferrals" class="block text-xs font-bold uppercase tracking-wider text-[#0B535C] mb-1.5">
+                  Monthly Referrals
+                </label>
+                <input
+                  id="calcReferrals"
+                  type="number"
+                  min="0"
+                  max="10"
+                  value="0"
+                  class="w-full min-h-[48px] px-4 py-2.5 rounded-xl border border-[#0B535C]/25 bg-white font-bold"
+                />
+              </div>
+            </div>
+
+            <div id="calcOutput" class="rounded-2xl bg-[#0B535C] text-white p-5 space-y-1">
+              <p class="text-xs font-bold text-[#FFD13B] uppercase">Payable After Waiver</p>
+              <p class="text-3xl font-extrabold">₹750 <span class="text-sm font-normal text-slate-300">(Saved ₹750 / 50%)</span></p>
+              <p class="text-xs text-slate-200">50% Merit Waiver (3 Consecutive Test Certificates)</p>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-[#0B535C]/15">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#0B535C] mb-2">Official Fee Rules</h3>
+            <ul class="text-xs text-[#526370] space-y-1">
+              {FEE_POLICIES.map((rule) => (
+                <li>• {rule}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-6">
+          <div class="rounded-3xl border-2 border-[#0B535C]/20 overflow-hidden bg-white p-4 shadow-sm">
+            <img
+              src="/assets/fee_structure_2026_27.jpg"
+              alt="Shiksha Dham Gorakhpur Official Fee Structure Session 2026-27"
+              width="900"
+              height="1200"
+              loading="lazy"
+              class="w-full rounded-2xl object-contain"
+            />
+          </div>
+          <div class="rounded-2xl bg-[#E8F4F5] p-5 flex items-center justify-between gap-4">
+            <p class="text-xs sm:text-sm font-bold text-[#0B535C]">
+              Have a custom scholarship or batch timing question?
+            </p>
+            <a href={`tel:${SITE_INFO.primaryPhone}`} class="btn-pill bg-[#FF6B35] text-white text-xs shrink-0">
+              Call {SITE_INFO.primaryPhone}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-[#FFF9EE]/60 border-t border-[#0B535C]/10">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <LeadForm heading="Book Your Free 3-Day Demo Before Admission" formSource="Fees Page Form" />
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { calculateScholarshipPayable } from "@/lib/fees";
+
+  const feeEl = document.getElementById("calcBaseFee") as HTMLSelectElement | null;
+  const certsEl = document.getElementById("calcCerts") as HTMLInputElement | null;
+  const refEl = document.getElementById("calcReferrals") as HTMLInputElement | null;
+  const outEl = document.getElementById("calcOutput");
+
+  function updateCalc() {
+    if (!feeEl || !certsEl || !refEl || !outEl) return;
+    const baseFee = Number(feeEl.value) || 0;
+    const consecutiveCertificates = Math.max(0, Number(certsEl.value) || 0);
+    const monthlyReferrals = Math.max(0, Number(refEl.value) || 0);
+    const res = calculateScholarshipPayable(baseFee, {
+      consecutiveCertificates,
+      monthlyReferrals,
+    });
+    outEl.innerHTML = `
+      <p class="text-xs font-bold text-[#FFD13B] uppercase">Payable After Waiver</p>
+      <p class="text-3xl font-extrabold">₹${res.payableFee.toLocaleString("en-IN")} <span class="text-sm font-normal text-slate-300">(Saved ₹${res.discountAmount.toLocaleString("en-IN")} / ${res.discountPercent}%)</span></p>
+      <p class="text-xs text-slate-200">${res.reason}</p>
+    `;
+  }
+
+  feeEl?.addEventListener("change", updateCalc);
+  certsEl?.addEventListener("input", updateCalc);
+  refEl?.addEventListener("input", updateCalc);
+</script>

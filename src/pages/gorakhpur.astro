@@ -1,0 +1,166 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import CourseTrackCard from "@/components/CourseTrackCard.astro";
+import FaqSection from "@/components/FaqSection.astro";
+import LeadForm from "@/components/LeadForm.astro";
+import { getCourses, getLocalityClusters, SITE_INFO } from "@/lib/catalog";
+
+const courses = getCourses();
+const localities = getLocalityClusters();
+
+const faqs = [
+  {
+    question: "Where is Shiksha Dham Gorakhpur main coaching campus located?",
+    answer:
+      "Shiksha Dham (formerly Disha Classes) is located at PAC Camp Near Union ATM, North Lane, Bichhiya, Gorakhpur - 273014, easily reachable from Mohaddipur, Kunraghat, AIIMS, Asuran, and Charfatak.",
+  },
+  {
+    question: "Does Shiksha Dham serve students outside Bichhiya in Gorakhpur?",
+    answer:
+      "Yes! Alongside offline classroom batches in Bichhiya, our 1-on-1 home tuition network covers 35+ Gorakhpur neighborhoods including Mohaddipur, Betiahata, Golghar, Civil Lines, Basharatpur, Rapti Nagar, Gorakhnath, Taramandal, and AIIMS.",
+  },
+  {
+    question: "Which school boards and entrance exams are taught in Gorakhpur?",
+    answer:
+      "We teach CBSE, ICSE/ISC, and UP Board from Playway to Class 12th, plus specialized batches for NTSE, Navodaya, CHS, Sainik School, CUET, NDA, B.Sc. Nursing, CA Foundation, and Spoken English.",
+  },
+];
+---
+
+<BaseLayout
+  seo={{
+    path: "/gorakhpur/",
+    title: "Shiksha Dham Gorakhpur (Formerly Disha Classes) | Coaching & Home Tuition Hub",
+    description:
+      "Official Gorakhpur hub for Shiksha Dham (formerly Disha Classes, Bichhiya). Explore offline coaching batches, 1-on-1 home tuition across 35+ Gorakhpur localities, fees, and free 3-day demo classes.",
+    includeOrganization: true,
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Gorakhpur", path: "/gorakhpur/" },
+    ],
+    faqs,
+  }}
+>
+  <section class="hero-wave-bg py-14 sm:py-18 border-b border-[#0B535C]/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <span class="inline-block bg-[#FFD13B] text-[#0B535C] text-xs font-extrabold uppercase tracking-wider px-4 py-1.5 rounded-full">
+            Gorakhpur Main Hub • Since Disha Classes Era
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold text-[#0B535C] leading-tight">
+            Shiksha Dham <span class="text-[#FF6B35]">Gorakhpur</span> — Coaching & Home Tuition
+          </h1>
+          <p class="text-base sm:text-lg text-[#526370] leading-relaxed">
+            Serving students across every zone of Gorakhpur from our Bichhiya HQ (PAC Camp Near Union ATM) and delivering verified 1-on-1 home tutors across East, North, Central, South & West Gorakhpur.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a href="/best-coaching-in-gorakhpur/" class="btn-pill bg-[#FF6B35] hover:bg-[#E5531E] text-white text-sm">
+              Why Best Coaching in Gorakhpur →
+            </a>
+            <a href="/home-tuition-in-gorakhpur/" class="btn-pill bg-[#7B52B0] hover:bg-[#633D95] text-white text-sm">
+              Book Home Tutor in Gorakhpur
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white rounded-3xl border-2 border-[#0B535C]/20 p-6 shadow-md space-y-4">
+          <h2 class="text-lg font-extrabold text-[#0B535C]">Gorakhpur Campus Quick Facts</h2>
+          <ul class="space-y-2.5 text-sm text-[#172B3A]">
+            <li><strong>HQ Address:</strong> {SITE_INFO.address.street}, {SITE_INFO.address.city} - {SITE_INFO.address.postalCode}</li>
+            <li><strong>Director:</strong> S. P. Sir (M.Sc. Maths, B.Ed • 13+ yrs)</li>
+            <li><strong>Legacy:</strong> 10+ Years (Formerly Disha Classes, Bichhiya)</li>
+            <li><strong>Google Rating:</strong> ★ {SITE_INFO.ratingValue}/5 ({SITE_INFO.ratingCount}+ Reviews)</li>
+            <li><strong>Official Phone:</strong> <a href={`tel:${SITE_INFO.primaryPhone}`} class="text-[#FF6B35] font-extrabold underline">{SITE_INFO.primaryPhone}</a></li>
+          </ul>
+          <a
+            href={SITE_INFO.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-pill w-full bg-[#0B535C] text-white text-xs sm:text-sm"
+          >
+            Open Exact Google Maps Pin →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gorakhpur Locality Clusters Grid -->
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10">
+        <span class="inline-block bg-[#E8F4F5] text-[#0B535C] text-xs font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full">
+          35+ Gorakhpur Areas Covered
+        </span>
+        <h2 class="text-3xl font-extrabold text-[#0B535C] mt-3">
+          Select Your Gorakhpur Neighborhood
+        </h2>
+        <p class="text-sm text-[#526370] mt-2">
+          Each zone page lists nearby schools, local landmarks, commute distance to Bichhiya HQ, and verified home tutor availability.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {localities.map((loc, idx) => (
+          <article
+            class:list={[
+              "rounded-3xl border-2 p-6 flex flex-col justify-between bg-white hover:shadow-lg transition",
+              idx % 4 === 0 && "border-[#0B535C]/30",
+              idx % 4 === 1 && "border-[#FF6B35]/35",
+              idx % 4 === 2 && "border-[#7B52B0]/30",
+              idx % 4 === 3 && "border-[#FFD13B]",
+            ]}
+          >
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-[#FFF9EE] text-[#0B535C]">
+                {loc.zone}
+              </span>
+              <h3 class="text-xl font-extrabold text-[#0B535C] mt-3">
+                <a href={loc.slug} class="hover:text-[#FF6B35] transition">{loc.name}</a>
+              </h3>
+              <p class="text-xs font-semibold text-[#7B52B0] mt-1">{loc.commuteFromHq}</p>
+              <p class="text-sm text-[#526370] mt-2.5 leading-relaxed">{loc.summary}</p>
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                {loc.neighborhoods.map((area) => (
+                  <span class="text-[11px] px-2.5 py-1 rounded-full bg-slate-100 text-[#172B3A] font-semibold">
+                    {area}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+              <a href={loc.slug} class="text-sm font-extrabold text-[#FF6B35] hover:underline">
+                View Area Details →
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Programs Summary -->
+  <section class="py-16 bg-[#FFF9EE]/70 border-t border-[#0B535C]/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-extrabold text-[#0B535C] mb-8">Available Coaching Programs in Gorakhpur</h2>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {courses.map((course, idx) => (
+          <CourseTrackCard course={course} index={idx} showHighlights={false} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <FaqSection faqs={faqs} />
+
+  <section class="py-16 bg-white">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <LeadForm
+        heading="Book Free Trial Class in Gorakhpur"
+        defaultLocality="Gorakhpur"
+        formSource="Gorakhpur Hub Page"
+      />
+    </div>
+  </section>
+</BaseLayout>

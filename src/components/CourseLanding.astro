@@ -1,0 +1,136 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import FaqSection from "@/components/FaqSection.astro";
+import LeadForm from "@/components/LeadForm.astro";
+import { getCourses, getFaculty, SITE_INFO, type CourseItem } from "@/lib/catalog";
+
+interface Props {
+  course: CourseItem;
+}
+
+const { course } = Astro.props;
+const otherCourses = getCourses().filter((c) => c.slug !== course.slug);
+const leadMentor = getFaculty()[0];
+---
+
+<BaseLayout
+  seo={{
+    path: course.slug,
+    title: `${course.title} | Shiksha Dham Gorakhpur`,
+    description: `${course.summary} Fee: ${course.feeLabel}. Boards: ${course.boards}. 3-day free demo at PAC Camp Bichhiya, Gorakhpur. Call ${SITE_INFO.primaryPhone}.`,
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Best Coaching in Gorakhpur", path: "/best-coaching-in-gorakhpur/" },
+      { name: course.shortTitle, path: course.slug },
+    ],
+    courseSchema: {
+      name: course.title,
+      description: course.summary,
+      price: course.numericPrice,
+      duration: course.duration,
+    },
+    faqs: course.faqs,
+  }}
+>
+  <section class="hero-wave-bg py-14 sm:py-18 border-b border-[#0B535C]/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="bg-[#FFD13B] text-[#0B535C] text-xs font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-full">
+              {course.badge}
+            </span>
+            <span class="bg-white border border-[#0B535C]/20 text-[#0B535C] text-xs font-bold px-3.5 py-1.5 rounded-full">
+              {course.boards}
+            </span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-extrabold text-[#0B535C] leading-tight">
+            {course.title}
+          </h1>
+
+          <p class="text-base sm:text-lg text-[#526370] leading-relaxed">
+            {course.summary}
+          </p>
+
+          <div class="inline-flex items-center gap-3 bg-white rounded-2xl border-2 border-[#FF6B35]/35 px-5 py-3 shadow-xs">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#526370]">Published Fee:</span>
+            <span class="text-lg font-extrabold text-[#FF6B35]">{course.feeLabel}</span>
+          </div>
+
+          <div class="flex flex-wrap gap-3 pt-1">
+            <button
+              type="button"
+              data-open-demo-modal
+              data-preset-class={course.shortTitle}
+              class="btn-pill bg-[#FF6B35] hover:bg-[#E5531E] text-white text-sm cursor-pointer"
+            >
+              Book 3-Day Free Demo →
+            </button>
+            <a href="/fees/" class="btn-pill bg-[#0B535C] text-white text-sm">
+              Check 50% Scholarship Calculator
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white rounded-3xl border-2 border-[#0B535C]/20 p-6 sm:p-8 shadow-md space-y-4">
+          <h2 class="text-xl font-extrabold text-[#0B535C]">What You Get in This Batch</h2>
+          <ul class="space-y-3 text-sm text-[#172B3A]">
+            {course.highlights.map((item) => (
+              <li class="flex items-start gap-2.5">
+                <span class="w-6 h-6 rounded-full bg-[#E8F4F5] text-[#0B535C] font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                  ✓
+                </span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+          {leadMentor && (
+            <div class="pt-4 border-t border-slate-100 flex items-center gap-3">
+              <img
+                src="/assets/sp_sir.jpg"
+                alt="S. P. Sir - Director Shiksha Dham"
+                width="48"
+                height="48"
+                loading="lazy"
+                class="w-12 h-12 rounded-full object-cover object-top border-2 border-[#FFD13B]"
+              />
+              <div>
+                <p class="text-xs font-extrabold text-[#0B535C]">Mentorship by {leadMentor.name} & Team</p>
+                <p class="text-[11px] text-[#526370]">{leadMentor.qualification} • {leadMentor.experience}</p>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Programs -->
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0B535C] mb-8">Other Courses at Shiksha Dham Gorakhpur</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {otherCourses.map((item) => (
+          <a href={item.slug} class="rounded-2xl border border-[#0B535C]/15 hover:border-[#FF6B35] p-5 bg-[#FFF9EE]/40 transition">
+            <span class="text-xs font-extrabold text-[#FF6B35]">{item.feeLabel}</span>
+            <h3 class="text-lg font-extrabold text-[#0B535C] mt-1">{item.shortTitle}</h3>
+            <p class="text-xs text-[#526370] mt-1.5">{item.summary}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <FaqSection faqs={course.faqs} />
+
+  <section class="py-16 bg-white">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <LeadForm
+        heading={`Enroll or Take a Free Demo for ${course.shortTitle}`}
+        defaultProgram={course.shortTitle}
+        formSource={`Course Page: ${course.shortTitle}`}
+      />
+    </div>
+  </section>
+</BaseLayout>
